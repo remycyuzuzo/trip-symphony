@@ -1,0 +1,10 @@
+<div class="row">
+    {% for project in projects %}
+        <article class="col-md-6 mb-4">
+            <div class="card h-100">
+                {% if editorial_image_exists(project.thumbnail) %}<img src="{{ path('app_project_image', {slug: project.slug}) }}" class="card-img-top" alt="" loading="lazy">{% endif %}
+                <div class="card-body"><h3 class="card-title"><a href="{{ path('app_project', {slug: project.slug}) }}">{{ project.title }}</a></h3>{% if project.subtitle %}<p>{{ project.subtitle|striptags }}</p>{% endif %}<a class="learn-more" href="{{ path('app_project', {slug: project.slug}) }}">Read more</a></div>
+            </div>
+        </article>
+    {% else %}<p>Project updates will appear here as they are published.</p>{% endfor %}
+</div>

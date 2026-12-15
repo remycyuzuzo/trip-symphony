@@ -1,0 +1,74 @@
+{% macro field(field, item) %}
+    {% set id = field.vars.id %}
+    {% set attributes = field.vars.attr %}
+    {% set descriptions = [] %}
+    {% if field.vars.errors|length %}
+        {% set attributes = attributes|merge({'aria-invalid': 'true'}) %}
+        {% set descriptions = descriptions|merge([id ~ '-errors']) %}
+    {% endif %}
+    {% if item.help %}{% set descriptions = descriptions|merge([id ~ '-help']) %}{% endif %}
+    {% if item.unit %}{% set descriptions = descriptions|merge([id ~ '-unit']) %}{% endif %}
+    {% if descriptions %}
+        {% set attributes = attributes|merge({'aria-describedby': descriptions|join(' ')}) %}
+    {% endif %}
+
+    <div class="donor-campaign__field{{ item.type in ['textarea', 'radio', 'checkbox'] ? ' donor-campaign__wide' : '' }}">
+        {% if field.vars.expanded is defined and field.vars.expanded %}
+            <fieldset class="donor-campaign__choices"{% if descriptions %} aria-describedby="{{ descriptions|join(' ') }}"{% endif %}>
+                <legend>{{ item.label }}</legend>
+                {% if item.help %}<p id="{{ id }}-help">{{ item.help|nl2br }}</p>{% endif %}
+                <div class="donor-campaign__choice-list">
+                    {% for choice in field %}
+                        <div class="donor-campaign__choice">
+                            {{ form_widget(choice) }}
+                            {{ form_label(choice) }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        {% else %}
+            {{ form_label(field) }}
+            <div class="donor-campaign__input{{ item.unit ? ' donor-campaign__input--currency' : '' }}">
+                {{ form_widget(field, item.type == 'date' ? {attr: attributes, type: 'date'} : {attr: attributes}) }}
+                {% if item.unit %}<span id="{{ id }}-unit">{{ item.unit }}</span>{% endif %}
+            </div>
+            {% if item.help %}<p class="donor-campaign__field-help" id="{{ id }}-help">{{ item.help|nl2br }}</p>{% endif %}
+        {% endif %}
+        {% if field.vars.errors|length %}
+            <div class="donor-campaign__field-errors" id="{{ id }}-errors">{{ form_errors(field) }}</div>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+<div id="fiche-donateur" tabindex="-1">
+    {% if not preview %}
+        {% for message in app.flashes(flash) %}
+            <p class="donor-campaign__notice donor-campaign__notice--success" role="status">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    {% if form.vars.submitted and not form.vars.valid %}
+        <div class="donor-campaign__notice donor-campaign__notice--error" role="alert">
+            {% if form.vars.errors|length %}
+                {{ form_errors(form) }}
+            {% else %}
+                <p>{{ french ? 'Vérifiez les champs signalés et réessayez.' : 'Check the highlighted fields and try again.' }}</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {{ form_start(form, {attr: {class: 'donor-campaign__form donor-campaign__card'}}) }}
+        <div hidden>{{ form_row(form.website) }}</div>
+        <div class="donor-campaign__grid">
+            {% for item in definition.fields %}
+                {% if item.type == 'heading' %}
+                    <h2 class="donor-campaign__wide">{{ item.label }}</h2>
+                {% elseif item.type == 'note' %}
+                    <p class="donor-campaign__wide donor-campaign__note">{{ item.label|nl2br }}</p>
+                {% else %}
+                    {{ _self.field(form[item.id], item) }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <button class="donor-campaign__submit" type="submit"{% if preview %} disabled{% endif %}>{{ definition.submit }}</button>
+    {{ form_end(form) }}
+</div>

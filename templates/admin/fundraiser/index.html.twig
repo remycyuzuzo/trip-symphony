@@ -1,0 +1,20 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Fundraisers | TRIP administration{% endblock %}
+
+{% block body %}
+    <div class="container section">
+        <h1>Fundraisers</h1>
+        <p><a class="button" href="{{ path('admin_fundraiser_new') }}">Create fundraiser</a></p>
+        <ul class="admin-list">
+            {% for item in fundraisers %}
+                <li>
+                    <a href="{{ path('admin_fundraiser_edit', {id: item.id}) }}">{{ item.title }}</a>
+                    <span>{{ item.published ? 'Published' : 'Draft' }}</span>
+                </li>
+            {% else %}
+                <li>No fundraisers yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

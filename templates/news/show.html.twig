@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    <article class="article-page">
+        <header class="article-hero">
+            <div class="container">
+                <div class="article-hero-media">
+                    {% include 'news/_thumbnail.html.twig' with {article: article, alt: article.title, lazy: false} only %}
+                    <div class="article-hero-title"><h1>{{ article.title }}</h1></div>
+                </div>
+            </div>
+        </header>
+        <div class="container article-content">
+            {% set article_date = article.publicationDate() ?? article.createdAt %}
+            <p class="article-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> <time datetime="{{ article_date|date('c', 'UTC') }}">{{ article_date|date('j F Y', 'UTC') }}</time> · TRIP Terimbere</p>
+            <div class="rich-text">{{ body|raw }}</div>
+            <p class="article-back"><a href="{{ path('app_news') }}">Back to news and events</a></p>
+        </div>
+    </article>
+{% endblock %}

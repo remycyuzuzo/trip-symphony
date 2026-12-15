@@ -1,0 +1,53 @@
+{% set route = app.request.attributes.get('_route') %}
+<div class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="top-bar-left text-white">
+            <small>
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <a href="tel:{{ public_phone|replace({' ': ''}) }}" class="text-white">{{ public_phone }}</a> |
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <a href="mailto:contact@trip-terimbere.org" class="text-white">contact@trip-terimbere.org</a>
+            </small>
+        </div>
+        <div class="top-bar-right d-flex align-items-center" aria-label="Social media">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="text-white mx-2"><img src="/images/facebook%20(1).png" alt="Facebook" width="20" height="20"></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" class="text-white mx-2"><img src="/images/twitter%20(1).png" alt="Twitter" width="20" height="20"></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="text-white mx-2"><img src="/images/instagram.png" alt="Instagram" width="20" height="20"></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="text-white mx-2"><img src="/images/linkedin.png" alt="LinkedIn" width="20" height="20"></a>
+        </div>
+    </div>
+</div>
+
+<header class="legacy-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="{{ path('app_home') }}"><img src="/images/triplogo.jpg" alt="TRIP logo"></a>
+            <button class="navbar-toggler" type="button" aria-controls="main-top-nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="main-top-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link{{ route == 'app_home' ? ' active' : '' }}" href="{{ path('app_home') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link{{ route == 'app_mission' ? ' active' : '' }}" href="{{ path('app_mission') }}">Our Mission</a></li>
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle" type="button" aria-expanded="false">About Us</button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item nav-link" href="{{ path('app_about') }}">About Organization</a>
+                            <a class="dropdown-item nav-link" href="{{ path('app_structure') }}">Organization Structure</a>
+                            <a class="dropdown-item nav-link" href="{{ path('app_impact') }}">Our Impact</a>
+                            <a class="dropdown-item nav-link" href="{{ path('app_careers') }}">Careers</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle" type="button" aria-expanded="false">Our Projects</button>
+                        <div class="dropdown-menu">
+                            {% for project in published_project_links() %}<a class="dropdown-item nav-link" href="{{ path('app_project', {slug: project.slug}) }}">{{ project.title }}</a>{% endfor %}
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link{{ route in ['app_news', 'app_article'] ? ' active' : '' }}" href="{{ path('app_news') }}">News</a></li>
+                    <li class="nav-item"><a class="nav-link{{ route == 'app_contact' ? ' active' : '' }}" href="{{ path('app_contact') }}">Contact Us</a></li>
+                    <li class="nav-item donate-item"><a class="nav-link donate-link" href="{{ path('app_donate') }}"><span class="heart" aria-hidden="true">&#x2665;&#xFE0E;</span> Donate</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<script src="/public-navigation.js" defer></script>

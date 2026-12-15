@@ -1,0 +1,26 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Staff | TRIP administration{% endblock %}
+
+{% block body %}
+    <div class="container section">
+        <h1>Staff</h1>
+        <p><a class="button" href="{{ path('admin_staff_new') }}">Add a staff member</a></p>
+        <ul class="admin-list">
+            {% for member in staff %}
+                <li><a href="{{ path('admin_staff_edit', {id: member.id}) }}">{{ member.firstName }} {{ member.lastName }}</a><span>{{ member.position.title }} · {{ member.status }}</span></li>
+            {% else %}
+                <li>No staff records yet.</li>
+            {% endfor %}
+        </ul>
+        <h2>Positions</h2>
+        <p><a class="button" href="{{ path('admin_position_new') }}">Add a position</a></p>
+        <ul class="admin-list">
+            {% for position in positions %}
+                <li><a href="{{ path('admin_position_edit', {id: position.id}) }}">{{ position.title }}</a><span>Advisory headcount {{ position.maxHeadcount }}</span></li>
+            {% else %}
+                <li>No positions yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

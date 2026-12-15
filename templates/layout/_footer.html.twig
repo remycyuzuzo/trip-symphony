@@ -1,0 +1,32 @@
+<footer id="footer">
+    <div class="big-footer">
+        <div class="container"><div class="row">
+            <div class="col-md-4 py-3">
+                <h3>About Us</h3>
+                <p>TRIP (Terimbere Rural Integrated Partnership) is a non-governmental organization committed to fighting poverty and ensuring human security in rural areas.</p>
+            </div>
+            <div class="col-md-4 py-3">
+                <h3>What We Do</h3>
+                <ul class="footer-links">
+                    <li><a href="{{ path('app_mission') }}#food-security">Increase Food Security</a></li>
+                    <li><a href="{{ path('app_mission') }}#develop-people">Improve Living Standards</a></li>
+                    <li><a href="{{ path('app_mission') }}#education-sector">Support in Education Sector</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 py-3">
+                <h3>Contact Us</h3>
+                <ul class="footer-contact">
+                    <li>Email: <a href="mailto:contact@trip-terimbere.org">contact@trip-terimbere.org</a></li>
+                    <li>Phone: <a href="tel:{{ public_phone|replace({' ': ''}) }}">{{ public_phone }}</a></li>
+                    <li>Bank Account: Equity Bank - 4002200864231</li>
+                    <li><a href="{{ path('app_contact') }}">Contact Us</a></li>
+                </ul>
+            </div>
+        </div></div>
+    </div>
+    <button id="backToTop" type="button" title="Go to top" aria-label="Back to top">↑</button>
+    <div class="footer-credits"><div class="container py-3">
+        <span>Copyright &copy; {{ 'now'|date('Y') }}, <strong>TRIP</strong> | All rights reserved</span>
+        <span class="float-right">Web Development: <a href="https://wa.me/25078873763" target="_blank" rel="noopener">IGP</a> &amp; <a href="https://wa.me/250783910300" target="_blank" rel="noopener">CJR</a></span>
+    </div></div>
+</footer>

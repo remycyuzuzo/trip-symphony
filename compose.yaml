@@ -1,0 +1,62 @@
+services:
+  app:
+    build: .
+    user: "${TRIP_CONTAINER_USER:-33:33}"
+    environment:
+      APP_SECRET:
+      MAILER_DSN: smtp://mailer:1025
+    volumes:
+      - .:/app
+      - ${TRIP_VENDOR_VOLUME:-trip-vendor}:/app/vendor
+      - ${TRIP_CACHE_VOLUME:-trip-cache}:/app/var/cache
+    ports:
+      - "127.0.0.1:${TRIP_HTTP_PORT:-8000}:8000"
+    command: ["php", "-d", "opcache.enable_cli=1", "-d", "opcache.revalidate_freq=0", "-d", "upload_max_filesize=5M", "-d", "post_max_size=6M", "-S", "0.0.0.0:8000", "-t", "public"]
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: trip
+      MYSQL_USER: trip
+      MYSQL_PASSWORD: trip-local-app
+      MYSQL_ROOT_PASSWORD: trip-local-root
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$${MYSQL_ROOT_PASSWORD}" mysql --protocol=TCP -h 127.0.0.1 -uroot -e "SELECT 1"']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - trip-db:/var/lib/mysql
+  mailer:
+    image: axllent/mailpit:v1.34.1
+    ports:
+      - "127.0.0.1:${TRIP_MAIL_PORT:-8025}:8025"
+  phpmyadmin:
+    image: phpmyadmin:5.2.3-apache
+    profiles: ["db-tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+    ports:
+      - "127.0.0.1:${TRIP_PHPMYADMIN_PORT:-8080}:80"
+  legacy:
+    image: mysql:8.4
+    profiles: ["legacy-import"]
+    environment:
+      MYSQL_DATABASE: trip_legacy
+      MYSQL_USER: legacy_reader
+      MYSQL_PASSWORD: trip-local-legacy
+      MYSQL_ROOT_PASSWORD: trip-local-legacy-root
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$${MYSQL_ROOT_PASSWORD}" mysql --protocol=TCP -h 127.0.0.1 -uroot -e "SELECT 1"']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  trip-db:
+  trip-vendor:
+  trip-cache:

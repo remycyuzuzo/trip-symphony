@@ -1,0 +1,63 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Dashboard | TRIP Terimbere{% endblock %}
+
+{% block stylesheets %}<link rel="stylesheet" href="{{ app.request.basePath }}/admin-dashboard.css">{% endblock %}
+
+{% block body %}
+    <div class="container section dashboard">
+        <header class="dashboard-heading">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Signed in as {{ app.user.fullName }} ({{ app.user.userIdentifier }}).</p>
+            </div>
+            <a class="text-link" href="{{ path('app_home') }}">View the public site <span aria-hidden="true">↗</span></a>
+        </header>
+        <section aria-label="Content overview" class="dashboard-totals">
+            <a class="dashboard-card" href="{{ path('admin_editor_index', {kind: 'articles'}) }}">
+                <h2>Articles</h2>
+                <strong>{{ articles_published + articles_draft }}</strong>
+                <span>{{ articles_published }} published · {{ articles_draft }} {{ articles_draft == 1 ? 'draft' : 'drafts' }}</span>
+            </a>
+            <a class="dashboard-card" href="{{ path('admin_editor_index', {kind: 'projects'}) }}">
+                <h2>Projects</h2>
+                <strong>{{ projects_published + projects_draft }}</strong>
+                <span>{{ projects_published }} published · {{ projects_draft }} {{ projects_draft == 1 ? 'draft' : 'drafts' }}</span>
+            </a>
+            <a class="dashboard-card" href="{{ path('admin_staff') }}">
+                <h2>Staff</h2>
+                <strong>{{ staff_total }}</strong>
+                <span>Staff members and positions</span>
+            </a>
+        </section>
+        <div class="dashboard-details">
+            <section class="dashboard-panel">
+                <h2>Recent articles</h2>
+                <ul class="dashboard-recent">
+                    {% for article in recent_articles %}
+                        <li>
+                            <div>
+                                <a href="{{ path('admin_editor_edit', {kind: 'articles', id: article.id}) }}">{{ article.title }}</a>
+                                <time datetime="{{ article.createdAt|date('Y-m-d', 'UTC') }}">{{ article.createdAt|date('j M Y', 'UTC') }}</time>
+                            </div>
+                            <span class="dashboard-status{{ article.published ? ' is-published' : '' }}">{{ article.published ? 'Published' : 'Draft' }}</span>
+                        </li>
+                    {% else %}
+                        <li>No articles yet.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            <nav class="dashboard-panel" aria-label="Quick actions">
+                <h2>Quick actions</h2>
+                <ul class="dashboard-links">
+                    <li><a href="{{ path('admin_editor_new', {kind: 'articles'}) }}">Create an article <span aria-hidden="true">→</span></a></li>
+                    <li><a href="{{ path('admin_editor_new', {kind: 'projects'}) }}">Create a project <span aria-hidden="true">→</span></a></li>
+                    <li><a href="{{ path('admin_staff_new') }}">Add a staff member <span aria-hidden="true">→</span></a></li>
+                    {% if is_granted('ROLE_SUPER_ADMIN') %}
+                        <li><a href="{{ path('admin_users') }}">Manage users <span aria-hidden="true">→</span></a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+{% endblock %}

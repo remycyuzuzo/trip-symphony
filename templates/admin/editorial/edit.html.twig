@@ -1,0 +1,17 @@
+{% extends 'admin/base.html.twig' %}
+{% set contentType = kind == 'fundraisers' ? 'fundraiser' : (kind == 'projects' ? 'project' : 'article') %}
+{% set heading = (item.id ? 'Edit ' : 'Create ') ~ contentType %}
+
+{% block title %}{{ heading }} | TRIP administration{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ app.request.basePath }}/article-editor.css">
+{% endblock %}
+
+{% block javascripts %}
+    <script type="module" src="{{ app.request.basePath }}/build/article-editor.js"></script>
+{% endblock %}
+
+{% block body %}
+    {% include 'admin/editorial/_form.html.twig' %}
+{% endblock %}

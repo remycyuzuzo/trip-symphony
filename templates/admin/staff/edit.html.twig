@@ -1,0 +1,14 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ heading }} | TRIP administration{% endblock %}
+
+{% block body %}
+    <div class="container reading section">
+        <p><a href="{{ path('admin_staff') }}">Back to staff and positions</a></p>
+        <h1>{{ heading }}</h1>
+        {{ form_start(form, {attr: {class: 'admin-form content-form'}}) }}
+            {{ form_widget(form) }}
+            <button type="submit">Save</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

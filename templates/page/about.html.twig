@@ -1,0 +1,15 @@
+{% extends 'page/_article.html.twig' %}
+{% set heading = 'Who We Are' %}
+
+{% block article %}
+    <div class="row justify-content-center"><div class="col-lg-10">
+        <p class="text-center mt-3"><strong>TRIP</strong> (Terimbere Rural Integrated Partnership) is a non-governmental organization initiated by independent development actors, committed to poverty eradication and holistic rural development.</p>
+        <h2>Our Mission</h2>
+        <p>We aim to strengthen cooperation and partnership for rural development. We recognize that partnership among people is essential to achieve sustainable development. TRIP delivers its activities through organized community groups working collaboratively for their self-development.</p>
+        <div class="text-center mt-5">
+            <h2 class="text-center">Learn More</h2>
+            <a href="{{ path('app_mission') }}" class="btn btn-primary"><i class="fas fa-arrow-right"></i> What We Do</a>
+            <a href="{{ path('app_contact') }}" class="btn btn-outline-dark"><i class="fas fa-envelope"></i> Contact Us</a>
+        </div>
+    </div></div>
+{% endblock %}

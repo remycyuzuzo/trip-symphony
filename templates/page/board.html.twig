@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+
+{% block body %}
+    <div class="hero board-hero">
+        <div class="cont d-flex flex-column justify-content-start parallax">
+            <div class="bg-overly"></div>
+            <div class="container"><div class="desc">
+                <h1 class="mx-auto">TRIP</h1>
+                <h2 class="mx-auto">Terimbere Rural Integrated Partnership</h2>
+            </div></div>
+        </div>
+    </div>
+
+    <section id="fore-word" class="bg-light board-section"><div class="container"><div class="row bg-white">
+        <div class="col-md-8 p-md-0 bg-white"><div class="p-md-5 p-4 h-100 d-flex flex-column justify-content-center">
+            <h3>ORGANISATION BOARD MEMBERS LIST</h3>
+            <div class="table-responsive"><table class="legacy-board-table">
+                <thead><tr><th>No.</th><th>First Name</th><th>Last Name</th><th>Position</th></tr></thead>
+                <tbody>
+                    {% for member in members %}
+                        <tr><td>{{ loop.index }}</td><td>{{ member.firstName }}</td><td>{{ member.lastName }}</td><td>{{ member.position }}</td></tr>
+                    {% else %}
+                        <tr><td colspan="4">No board members are currently listed.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table></div>
+        </div></div>
+        <div class="col-md-4 p-md-3 py-md-5 bg-white board-meetings">
+            <img loading="lazy" src="/images/meeting1.png" alt="Directors and representatives meeting">
+            <p>Directors and Representatives Meeting.</p>
+            <img loading="lazy" src="/images/meeting2.png" alt="Directors and representatives meeting">
+            <p>Directors and Representatives Meeting.</p>
+        </div>
+    </div></div></section>
+{% endblock %}

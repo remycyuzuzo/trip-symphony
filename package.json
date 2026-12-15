@@ -1,0 +1,21 @@
+{
+  "name": "trip-website-editor",
+  "private": true,
+  "scripts": {
+    "build": "esbuild assets/article-editor.js --bundle --format=esm --splitting --target=es2022 --minify --outdir=public/build",
+    "test": "node --test tests/word-import.test.mjs tests/word-paste.test.mjs"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.2",
+    "@tiptap/extension-image": "3.35.2",
+    "@tiptap/extension-table": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "dompurify": "3.5.1",
+    "mammoth": "1.13.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4"
+  }
+}

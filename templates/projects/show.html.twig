@@ -1,0 +1,8 @@
+{% extends 'page/_article.html.twig' %}
+{% set heading = project.title %}
+{% block article %}
+    {% if project.subtitle %}<p class="lead">{{ project.subtitle|striptags }}</p>{% endif %}
+    {% if editorial_image_exists(project.thumbnail) %}<img class="feature-image mb-4" src="{{ path('app_project_image', {slug: project.slug}) }}" alt="">{% endif %}
+    <div class="rich-text project-page">{{ body|raw }}</div>
+    <p><a href="{{ path('app_projects') }}">Back to projects</a></p>
+{% endblock %}

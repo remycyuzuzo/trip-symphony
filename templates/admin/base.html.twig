@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block metadata %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block public_styles %}<link rel="stylesheet" href="{{ app.request.basePath }}/admin-portal.css">{% endblock %}
+
+{% block header %}
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{{ path('admin_home') }}">TRIP administration</a>
+            {% if is_granted('ROLE_ADMIN') %}
+                <nav aria-label="Administration">
+                    <ul class="navigation">
+                        <li><a href="{{ path('admin_editor_index', {kind: 'articles'}) }}">Articles</a></li>
+                        <li><a href="{{ path('admin_editor_index', {kind: 'projects'}) }}">Projects</a></li>
+                        <li><a href="{{ path('admin_fundraiser_index') }}">Fundraisers</a></li>
+                        <li><a href="{{ path('admin_staff') }}">Staff</a></li>
+                        <li><a href="{{ path('admin_account') }}">My account</a></li>
+                        {% if is_granted('ROLE_SUPER_ADMIN') %}
+                            <li><a href="{{ path('admin_users') }}">Users</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+            {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_SET_PASSWORD') %}
+                <form method="post" action="{{ path('admin_logout') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                    <button type="submit">Sign out</button>
+                </form>
+            {% endif %}
+        </div>
+    </header>
+{% endblock %}
+
+{% block footer %}{% endblock %}

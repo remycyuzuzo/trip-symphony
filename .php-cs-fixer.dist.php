@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+use PhpCsFixer\Config;
+use PhpCsFixer\Finder;
+
+return (new Config())
+    ->setRules(['@Symfony' => true])
+    ->setFinder(Finder::create()->in([__DIR__.'/migrations', __DIR__.'/public', __DIR__.'/src']));

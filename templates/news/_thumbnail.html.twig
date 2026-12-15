@@ -1,0 +1,2 @@
+{% set hasPhoto = editorial_image_exists(article.thumbnail) %}
+<img src="{{ hasPhoto ? path('app_article_image', {id: article.id}) : '/images/trip-story-placeholder.svg' }}" class="{{ hasPhoto ? 'story-photo' : 'story-placeholder' }}" alt="{{ alt|default(article.title) }}"{% if lazy %} loading="lazy"{% endif %}>

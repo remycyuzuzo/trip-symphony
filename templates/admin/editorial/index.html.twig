@@ -1,0 +1,21 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ kind|capitalize }} | TRIP administration{% endblock %}
+
+{% block body %}
+    <div class="container section">
+        <h1>{{ kind|capitalize }}</h1>
+        <p><a class="button" href="{{ path('admin_editor_new', {kind: kind}) }}">Create {{ kind == 'projects' ? 'project' : 'article' }}</a></p>
+        <ul class="admin-list">
+            {% for item in items %}
+                {% set published = kind == 'projects' ? item.published : item.status.value == 'published' %}
+                <li>
+                    <a href="{{ path('admin_editor_edit', {kind: kind, id: item.id}) }}">{{ item.title }}</a>
+                    <span>{{ published ? 'Published' : 'Draft' }}</span>
+                </li>
+            {% else %}
+                <li>No records yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

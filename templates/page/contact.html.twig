@@ -1,0 +1,29 @@
+{% extends 'page/_article.html.twig' %}
+{% set heading = 'Contact Us' %}
+
+{% block article %}
+    <div class="row">
+        <div class="col-12 col-md-6 col-lg-5">
+            <h2>Call or email</h2>
+            <p class="text-large">Get in touch with us by directly contacting our team via these addresses or this form.</p>
+            <h3 class="mt-4 mt-lg-5">Support</h3>
+            <p><a href="tel:{{ public_phone|replace({' ': ''}) }}">{{ public_phone }}</a></p>
+            <h3 class="mt-4 mt-lg-5">General inquiries</h3>
+            <p><a href="mailto:contact@trip-terimbere.org" rel="nofollow">contact@trip-terimbere.org</a></p>
+        </div>
+        <div class="col-12 col-md-6 ml-auto">
+            <h2>Send us a message</h2>
+            {{ form_start(form, {attr: {class: 'legacy-contact-form'}}) }}
+                {{ form_errors(form) }}
+                {{ form_row(form.name) }}
+                {{ form_row(form.email) }}
+                {{ form_row(form.subject) }}
+                {{ form_row(form.message) }}
+                <div hidden>{{ form_row(form.website) }}</div>
+                <button type="submit">Send</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+    <h2 class="text-center mt-5">Our Location on Map</h2>
+    <iframe class="contact-map" title="TRIP location on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57423.175191811264!2d29.663316686162897!3d-1.5486420590694696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xbad910908296ebd7!2zMcKwMzMnMDUuOCJTIDI5wrA0MScxMC41IkU!5e1!3m2!1sen!2srw!4v1661173156683!5m2!1sen!2srw" width="100%" height="450" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% set page_seo = seo ?? public_page_seo(app.request ? app.request.attributes.get('_route') : null) -%}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {% block metadata %}
+            {% if page_seo %}
+                <meta name="description" content="{{ page_seo.description }}">
+                <link rel="canonical" href="{{ page_seo.canonical }}">
+                {% if page_seo.jsonLd is defined %}<script type="application/ld+json">{{ page_seo.jsonLd|raw }}</script>{% endif %}
+            {% endif %}
+        {% endblock %}
+        <title>{% block title %}{{ page_seo.title ?? 'TRIP Terimbere' }}{% endblock %}</title>
+        <link rel="icon" type="image/jpeg" href="/images/triplogo.jpg">
+        {% block public_styles %}
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+            <link rel="stylesheet" href="/public-site.css">
+        {% endblock %}
+        {% block stylesheets %}{% endblock %}
+    </head>
+    <body>
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        {% block header %}{% include 'layout/_header.html.twig' %}{% endblock %}
+        <main id="main-content">
+            {% if app.request and app.request.hasPreviousSession %}
+                {% for message in app.flashes('success') %}
+                    <p class="container notice" role="status">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+            {% block body %}{% endblock %}
+        </main>
+        {% block footer %}{% include 'layout/_footer.html.twig' %}{% endblock %}
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

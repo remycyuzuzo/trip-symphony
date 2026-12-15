@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ fundraiser.title }} | TRIP Terimbere{% endblock %}
+{% block metadata %}{% if preview %}<meta name="robots" content="noindex, nofollow">{% endif %}{% endblock %}
+{% block stylesheets %}<link rel="stylesheet" href="{{ app.request.basePath }}/donor-campaign.css">{% endblock %}
+
+{% block body %}
+    <article class="donor-campaign" lang="{{ fundraiser.language }}" aria-labelledby="fundraiser-title">
+        <div class="donor-campaign__hero">
+            <div class="container donor-campaign__content">
+                {% if preview %}
+                    <p lang="en"><a href="{{ path('admin_fundraiser_edit', {id: fundraiser.id}) }}">← Back to editor</a> · Saved preview</p>
+                {% endif %}
+                <h1 id="fundraiser-title">{{ fundraiser.title }}</h1>
+            </div>
+        </div>
+        <div class="container donor-campaign__content">
+            {{ content|raw }}
+        </div>
+    </article>
+{% endblock %}

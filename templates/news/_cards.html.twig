@@ -1,0 +1,20 @@
+<div class="news-grid{% if articles|length == 1 %} is-single{% elseif articles|length == 2 %} is-double{% endif %}">
+    {% for article in articles %}
+        {% set articleType = article.type|default('') %}
+        {% set articlePath = path('app_article', {id: article.id, slug: article_slug(article.title)}) %}
+        <article class="news-card">
+            <a href="{{ articlePath }}" class="news-image">{% include 'news/_thumbnail.html.twig' with {article: article, lazy: true} only %}</a>
+            <div class="news-body">
+                {% if articleType == 'news' %}<span class="news-type"><i class="fas fa-book"></i> News</span>{% elseif articleType == 'event' %}<span class="news-type"><i class="fas fa-calendar-plus"></i> Event</span>{% endif %}
+                <h3 class="news-title"><a href="{{ articlePath }}">{{ article.title }}</a></h3>
+                <p class="news-desc">{{ article.description|striptags }}</p>
+                <div class="news-footer">
+                    <span class="news-date"><i class="fas fa-calendar-alt"></i> {{ article.createdAt|date('j F Y', 'UTC') }}</span>
+                    <a href="{{ articlePath }}" class="news-more">Read more <i class="fas fa-arrow-alt-circle-right"></i></a>
+                </div>
+            </div>
+        </article>
+    {% else %}
+        <p>News and events will appear here as they are published.</p>
+    {% endfor %}
+</div>

@@ -1,0 +1,6 @@
+{% if articles %}
+    <section id="stories"><div class="container">
+        <div class="news-header"><h2 class="main-title">News and Events</h2><p>The latest stories from our work in the field</p></div>
+        {% include 'news/_cards.html.twig' with {articles: articles} only %}
+    </div></section>
+{% endif %}

@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+
+{% block body %}
+    <div class="container legacy-content donate-container">
+        <div class="donate-hero">
+            <h1><b>Support Education for Vulnerable Children in Rwanda</b></h1>
+            <img src="/images/donate.jpg" class="w-100" alt="Children supported by TRIP">
+        </div>
+        <div class="donate-content mt-4">
+            <p>The group of children from vulnerable families supported by TRIP at primary and secondary level.</p>
+            <p><strong>Support for primary and secondary education</strong> for children identified by the NGO TRIP and the development of their talents.</p>
+            <div class="donate-photo mb-4"><img src="/images/donate1.jpg" class="w-100" alt="Vulnerable children in Rwanda"></div>
+            <p>The NGO TRIP, in collaboration with local authorities, community leaders, and religious leaders, has targeted a group of children from the most vulnerable families to help them continue their education. For those at the primary level, TRIP provides them with school materials. Those at the secondary level who were fortunate enough to qualify for schools in the first category of success are admitted to boarding school but their parents unfortunately cannot afford the tuition and boarding fees.</p>
+            <p><strong>Primary Level:</strong> TRIP provides school supplies.<br><strong>Secondary Level:</strong> Students who qualify for top boarding schools but whose parents cannot afford the fees receive support from TRIP.</p>
+            <p>To raise funds, TRIP appeals to kind-hearted people to help these children pay their school fees. Depending on the availability of funds, the donor can choose to help one or many children.</p>
+            <div class="donate-highlight alert alert-success"><strong>Tuition per term (3 months):</strong> $250 USD<br><strong>Tuition per year:</strong> $750 USD<br><strong>Duration to complete school cycle:</strong> 3 years</div>
+            <p>At the donor's request, TRIP will put the child in contact with his or her sponsor (donor). Once a year, TRIP will organize a visit from donors to the children they support in order to encourage and motivate them. When the donor comes from outside Rwanda, he or she will have the privilege of staying free of charge with a family of a member of the TRIP NGO during his or her stay.</p>
+            <p><strong>Contact Us:</strong><br>Email: <a href="mailto:contact@trip-terimbere.org">contact@trip-terimbere.org</a><br>WhatsApp: <a href="https://wa.me/{{ public_phone|replace({' ': '', '+': ''}) }}" target="_blank" rel="noopener">{{ public_phone }}</a></p>
+        </div>
+        <div class="donate-form mt-5">
+            <h3>Fill the Form to Become a Donor</h3>
+            {{ form_start(form, {attr: {class: 'legacy-contact-form'}}) }}
+                {{ form_errors(form) }}
+                {{ form_row(form.name, {label: 'Full Name *'}) }}
+                {{ form_row(form.email, {label: 'Email Address *'}) }}
+                {{ form_row(form.phone, {label: 'Phone/WhatsApp Number *'}) }}
+                {{ form_row(form.students, {label: 'Number of Children to Support *'}) }}
+                {{ form_row(form.duration, {label: 'Duration of Support *'}) }}
+                {{ form_row(form.message, {label: 'Additional Message (Optional)'}) }}
+                <div hidden>{{ form_row(form.website) }}</div>
+                <button type="submit">Submit Donation Form</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

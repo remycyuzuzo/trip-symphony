@@ -1,0 +1,54 @@
+<dialog id="{{ bodyId }}-form-builder" class="fundraiser-builder" data-fundraiser-builder aria-labelledby="{{ bodyId }}-builder-title">
+    <div class="fundraiser-builder__header">
+        <div>
+            <h2 id="{{ bodyId }}-builder-title" data-builder-title>Insert form</h2>
+            <p>Add questions, choose how donors answer, and put the form into the page.</p>
+        </div>
+        <button type="button" data-builder-cancel class="fundraiser-builder__secondary">Cancel</button>
+    </div>
+    <div class="fundraiser-builder__body">
+        <div data-builder-questions class="fundraiser-builder__questions"></div>
+        <button type="button" data-builder-add class="fundraiser-builder__secondary">+ Add item</button>
+        <label class="fundraiser-builder__submit-label">Submit button text
+            <input type="text" data-builder-submit-label maxlength="80">
+        </label>
+    </div>
+    <div class="fundraiser-builder__footer">
+        <p data-builder-error class="fundraiser-builder__error" role="alert"></p>
+        <button type="button" data-builder-apply>Insert form</button>
+    </div>
+    <template data-builder-question-template>
+        <fieldset class="fundraiser-builder__question">
+            <legend data-question-number></legend>
+            <div class="fundraiser-builder__question-main">
+                <label>Label or text<textarea rows="1" maxlength="300" data-question-label></textarea></label>
+                <label>Input type
+                    <select data-question-type>
+                        <option value="text">Short answer</option>
+                        <option value="textarea">Long answer</option>
+                        <option value="email">Email address</option>
+                        <option value="tel">Phone number</option>
+                        <option value="number">Number</option>
+                        <option value="date">Date</option>
+                        <option value="radio">Single choice</option>
+                        <option value="checkbox">Checkboxes</option>
+                        <option value="select">Dropdown</option>
+                        <option value="heading">Section heading</option>
+                        <option value="note">Paragraph</option>
+                    </select>
+                </label>
+            </div>
+            <label data-question-options-row hidden>Choices (one per line)<textarea rows="3" data-question-options></textarea></label>
+            <label data-question-help-row>Help text<textarea rows="2" maxlength="800" data-question-help></textarea></label>
+            <label data-question-unit-row hidden>Unit<input type="text" data-question-unit maxlength="16"></label>
+            <div class="fundraiser-builder__question-actions">
+                <label data-question-required-row class="fundraiser-builder__required"><input type="checkbox" data-question-required> Required</label>
+                <div>
+                    <button type="button" data-question-up>Move up</button>
+                    <button type="button" data-question-down>Move down</button>
+                    <button type="button" data-question-delete>Remove</button>
+                </div>
+            </div>
+        </fieldset>
+    </template>
+</dialog>

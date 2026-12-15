@@ -1,0 +1,76 @@
+:root {
+    color-scheme: light;
+    --green: #235638;
+    --green-dark: #153625;
+    --ink: #172b20;
+    --muted: #4d6054;
+    --paper: #fbfaf5;
+    --tint: #edf2e9;
+    --line: #d9e2d6;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, ul { margin: 0; }
+body { color: var(--ink); background: var(--paper); }
+img { display: block; max-width: 100%; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.45rem, 6vw, 5.4rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); letter-spacing: -.025em; }
+p { max-width: 66ch; }
+.container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.section { padding-block: clamp(2.75rem, 7vw, 5rem); }
+.skip-link { position: absolute; top: .5rem; left: .5rem; z-index: 2; padding: .6rem 1rem; background: white; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: .75rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.35rem; flex-shrink: 0; }
+.navigation { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .15rem clamp(.6rem, 2vw, 1.45rem); }
+.navigation a { display: inline-block; padding-block: .55rem; color: var(--ink); font-weight: 630; text-decoration: none; }
+.navigation a:hover, .navigation [aria-current="page"] { color: var(--green); text-decoration: underline; }
+
+.button { display: inline-block; padding: .75rem 1.2rem; background: #e4efcb; color: var(--green-dark); font-weight: 750; text-decoration: none; border-radius: .35rem; }
+.button:hover { background: #f1f6e4; }
+.text-link { font-weight: 720; }
+.reading { width: min(100% - 2.5rem, 49rem); }
+.reading h2 { margin-top: 2rem; }
+
+.admin-sign-in { max-width: 30rem; }
+.admin-sign-in h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.admin-form { display: grid; gap: .55rem; margin-bottom: 1.25rem; }
+.admin-form label { font-weight: 650; }
+.admin-form input:not([type="hidden"]) { min-width: 0; margin-bottom: .5rem; padding: .65rem; border: 1px solid var(--muted); border-radius: .35rem; font: inherit; }
+.admin-form button, .site-header button { width: fit-content; padding: .55rem .95rem; border: 0; border-radius: .35rem; color: #fff; background: var(--green-dark); font: inherit; font-weight: 700; cursor: pointer; }
+.admin-form :focus-visible, .site-header button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.form-error { color: #872029; }
+.admin-list { list-style: none; padding: 0; margin-bottom: 2rem; }
+.admin-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.admin-list span { color: var(--muted); }
+.notice { margin-top: 1.25rem; padding: .75rem 1rem; color: var(--green-dark); background: var(--tint); border-radius: .35rem; }
+.content-form > div > div, .content-form > div:has(> label) { margin-bottom: .75rem; }
+.content-form label { display: block; }
+.content-form input:not([type="hidden"], [type="checkbox"]), .content-form textarea, .content-form select {
+    width: 100%;
+    padding: .6rem;
+    border: 1px solid var(--muted);
+    border-radius: .35rem;
+    font: inherit;
+}
+.content-form ul { color: #872029; margin-bottom: .5rem; }
+.content-form textarea { resize: vertical; }
+.rich-text { margin-top: 1.5rem; overflow-wrap: anywhere; }
+.rich-text img { height: auto; margin-block: .85rem; }
+.rich-text table { display: block; overflow-x: auto; }
+
+@media (max-width: 47rem) {
+    .header-inner { flex-direction: column; align-items: start; }
+    .navigation { gap: 0 1rem; }
+}

@@ -1,0 +1,30 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Manage {{ user.fullName }} | TRIP administration{% endblock %}
+
+{% block body %}
+    <div class="container section reading">
+        <h1>Manage {{ user.fullName }}</h1>
+        <p>{{ user.userIdentifier }}</p>
+        <p><a href="{{ path('admin_users') }}">Back to users</a></p>
+
+        <h2>Reset password</h2>
+        {{ form_start(form, {attr: {class: 'admin-form content-form'}}) }}
+            {{ form_widget(form) }}
+            <button type="submit">Reset password</button>
+        {{ form_end(form) }}
+
+        <h2>Account access</h2>
+        {% set actions = {
+            revoke: 'Sign out all sessions',
+            (user.active ? 'disable' : 'enable'): user.active ? 'Disable sign-in' : 'Enable sign-in',
+            (user.superAdmin ? 'demote' : 'promote'): user.superAdmin ? 'Make administrator' : 'Make super administrator',
+        } %}
+        {% for action, label in actions %}
+            <form class="admin-form" method="post" action="{{ path('admin_user_action', {id: user.id, action: action}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('administrator-' ~ user.id ~ '-' ~ action) }}">
+                <button type="submit">{{ label }}</button>
+            </form>
+        {% endfor %}
+    </div>
+{% endblock %}

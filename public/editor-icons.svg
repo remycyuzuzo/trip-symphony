@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bold" viewBox="0 0 24 24"><path d="M6 12h7a4 4 0 0 1 0 8H6V4h6a4 4 0 0 1 0 8"/></symbol>
+    <symbol id="italic" viewBox="0 0 24 24"><path d="M15 4 9 20M12 4h7M5 20h7"/></symbol>
+    <symbol id="underline" viewBox="0 0 24 24"><path d="M6 4v7a6 6 0 0 0 12 0V4M4 21h16"/></symbol>
+    <symbol id="strike" viewBox="0 0 24 24"><path d="M17 6a6 6 0 0 0-9-1c-2 2-1 5 2 6m4 2c3 1 4 3 3 5-2 3-8 3-10-1M3 12h18"/></symbol>
+    <symbol id="bulletList" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="orderedList" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3 3h2v6M3 9h4m-4 5c.5-2 4-2 4 .4 0 1.5-4 2.8-4 4.6h4"/></symbol>
+    <symbol id="blockquote" viewBox="0 0 24 24"><path d="M10 8H5v7h5v-4H5m14-3h-5v7h5v-4h-5M10 15l-2 3m11-3-2 3"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-4 8-2 2a4 4 0 1 1-6-6l4-4a4 4 0 0 1 5.5-.1M13 7l2-2a4 4 0 1 1 6 6l-4 4a4 4 0 0 1-5.5.1"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="redo" viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></symbol>
+    <symbol id="image" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6M3 16l5-4 4 4 3-3 6 5M19 2v8m-4-4h8"/><circle cx="8" cy="8" r="1"/></symbol>
+    <symbol id="word" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M7.5 12l1.8 5 2.7-4 2.7 4 1.8-5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></symbol>
+    <symbol id="maximize" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="minimize" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+</svg>

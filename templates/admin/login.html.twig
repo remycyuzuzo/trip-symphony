@@ -1,0 +1,21 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Admin sign-in | TRIP Terimbere{% endblock %}
+
+{% block body %}
+    <div class="container section admin-sign-in">
+        <h1>Admin sign-in</h1>
+        {% if failed %}
+            <p role="alert" class="form-error">Sign-in failed. Check your email and password, or wait a few minutes before trying again.</p>
+        {% endif %}
+        <form class="admin-form" method="post" action="{{ path('admin_login') }}">
+            <label for="admin-email">Email address</label>
+            <input id="admin-email" type="email" name="_username" value="{{ last_email }}" autocomplete="username" maxlength="180" required>
+            <label for="admin-password">Password</label>
+            <input id="admin-password" type="password" name="_password" autocomplete="current-password" required>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button type="submit">Sign in</button>
+        </form>
+        <p><a href="{{ path('app_home') }}">Back to the public site</a></p>
+    </div>
+{% endblock %}

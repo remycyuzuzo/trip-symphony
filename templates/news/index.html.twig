@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    <header class="legacy-page-heading"><div class="container"><h1>News and Events</h1><p class="text-center h3">Terimbere Rural Integrated Partnership</p></div></header>
+    <section id="stories"><div class="container">
+        <div class="news-header"><h2 class="main-title">All News &amp; Events</h2></div>
+        {% include 'news/_cards.html.twig' with {articles: articles} only %}
+        {% if pages > 1 %}<nav class="pagination" aria-label="News pages">
+            {% if page > 1 %}<a href="{{ path('app_news', page == 2 ? {} : {page: page - 1}) }}" rel="prev">Previous</a>{% endif %}
+            <span>Page {{ page }} of {{ pages }}</span>
+            {% if page < pages %}<a href="{{ path('app_news', {page: page + 1}) }}" rel="next">Next</a>{% endif %}
+        </nav>{% endif %}
+    </div></section>
+{% endblock %}

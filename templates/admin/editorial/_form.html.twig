@@ -1,0 +1,133 @@
+{% macro icon(name, basePath) %}
+    <svg class="editor-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{{ basePath }}/editor-icons.svg#{{ name }}"/></svg>
+{% endmacro %}
+{% macro tool(command, label, basePath) %}
+    <button type="button" data-format="{{ command }}" aria-label="{{ label }}" title="{{ label }}">{{ _self.icon(command, basePath) }}</button>
+{% endmacro %}
+{% import _self as toolbar %}
+{% set basePath = app.request.basePath %}
+{% set bodyId = form.body.vars.id %}
+{% set fundraiser = kind == 'fundraisers' %}
+
+<div class="container section article-workspace">
+    <a class="text-link article-back" href="{{ fundraiser ? path('admin_fundraiser_index') : path('admin_editor_index', {kind: kind}) }}">← Back to {{ kind }}</a>
+    <h1>{{ heading }}</h1>
+    {{ form_start(form, {attr: {class: 'admin-form content-form article-form'}}) }}
+        {{ form_errors(form) }}
+        <div class="article-writing">
+            <div class="article-fields">
+                {{ form_row(form.title) }}
+                {% if form.summary is defined %}{{ form_row(form.summary) }}{% endif %}
+            </div>
+            <section class="article-body" data-rich-text-editor data-content-type="{{ contentType }}" data-upload-url="{{ path('admin_article_image_upload') }}" data-upload-token="{{ csrf_token('article-image-upload') }}">
+                {{ form_label(form.body, null, {label_attr: {id: bodyId ~ '-label'}}) }}
+                {{ form_errors(form.body) }}
+                {{ form_widget(form.body, {attr: {'data-editor-source': ''}}) }}
+                <div class="article-editor-shell" data-editor-shell hidden>
+                    <div class="article-toolbar" role="group" aria-label="{{ contentType|capitalize }} formatting">
+                        <div class="article-tools">
+                            <select data-block-style aria-label="Paragraph style" title="Paragraph or heading style">
+                                <option value="0">Paragraph</option>
+                                <option value="2">Heading 2</option>
+                                <option value="3">Heading 3</option>
+                                <option value="4">Heading 4</option>
+                            </select>
+                        </div>
+                        <div class="article-tools">
+                            {{ toolbar.tool('bold', 'Bold', basePath) }}
+                            {{ toolbar.tool('italic', 'Italic', basePath) }}
+                            {{ toolbar.tool('underline', 'Underline', basePath) }}
+                            {{ toolbar.tool('strike', 'Strikethrough', basePath) }}
+                        </div>
+                        <div class="article-tools">
+                            {{ toolbar.tool('bulletList', 'Bulleted list', basePath) }}
+                            {{ toolbar.tool('orderedList', 'Numbered list', basePath) }}
+                            {{ toolbar.tool('blockquote', 'Block quote', basePath) }}
+                            {{ toolbar.tool('link', 'Edit link', basePath) }}
+                        </div>
+                        <div class="article-tools">
+                            {{ toolbar.tool('undo', 'Undo', basePath) }}
+                            {{ toolbar.tool('redo', 'Redo', basePath) }}
+                        </div>
+                        <div class="article-tools article-insert">
+                            <button type="button" data-pick-image aria-label="Insert image" title="Insert image. Formats: JPEG, PNG, or WebP (up to 5 MiB each)">{{ toolbar.icon('image', basePath) }}</button>
+                            <button type="button" data-pick-word title="Import a document. Supported format: Microsoft Word (.docx)">
+                                {{ toolbar.icon('word', basePath) }}<span>Import a document</span>
+                            </button>
+                            {% if fundraiser %}
+                                <button type="button" data-pick-fundraiser-form aria-haspopup="dialog" aria-controls="{{ bodyId }}-form-builder">Insert form</button>
+                            {% endif %}
+                        </div>
+                        <div class="article-tools">
+                            <button type="button" data-html-toggle aria-label="HTML source" aria-pressed="false" aria-controls="{{ bodyId }}-html" title="View or edit HTML source">{{ toolbar.icon('code', basePath) }}</button>
+                            <button type="button" data-fullscreen-toggle aria-label="Enter fullscreen" aria-controls="{{ bodyId }}-fullscreen" title="Enter fullscreen">{{ toolbar.icon('maximize', basePath) }}</button>
+                        </div>
+                    </div>
+                    <div class="article-link" data-link-panel hidden>
+                        <label for="article-link-url">Link URL</label>
+                        <input id="article-link-url" type="text" inputmode="url" data-link-url placeholder="https://example.org">
+                        <button type="button" data-link-apply>Apply</button>
+                        <button type="button" data-link-remove>Remove link</button>
+                        <button type="button" data-link-cancel>Cancel</button>
+                    </div>
+                    <div class="article-link" data-alt-panel hidden>
+                        <label for="article-image-alt">Image description</label>
+                        <input id="article-image-alt" type="text" maxlength="300" data-alt-text>
+                        <button type="button" data-alt-apply>Apply</button>
+                    </div>
+                    <div class="article-paper rich-text" data-editor-surface></div>
+                    <div class="article-html-panel" data-html-panel hidden>
+                        <label for="{{ bodyId }}-html">HTML source</label>
+                        <textarea id="{{ bodyId }}-html" data-html-source spellcheck="false" autocomplete="off" autocapitalize="off" rows="10"></textarea>
+                    </div>
+                    <p class="article-editor-status" data-editor-status role="status"></p>
+                    <input type="file" data-image-file accept="image/jpeg,image/png,image/webp" multiple hidden>
+                    <input type="file" data-word-file accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+                    {% if fundraiser %}{% include 'admin/fundraiser/_builder.html.twig' %}{% endif %}
+                </div>
+                <dialog class="article-editor-fullscreen" id="{{ bodyId }}-fullscreen" data-fullscreen-dialog aria-label="Fullscreen {{ contentType }} editor"></dialog>
+            </section>
+        </div>
+        <aside class="article-publication" aria-labelledby="article-publication-title">
+            <h2 id="article-publication-title">Publication</h2>
+            {% if fundraiser %}
+                {{ form_row(form.language) }}
+                {% if item.id %}
+                    <p><a href="{{ path('admin_fundraiser_preview', {id: item.id}) }}" target="_blank" rel="noopener">Preview saved page</a></p>
+                    {% if item.published %}
+                        <div>
+                            <label for="fundraiser-public-url">Shareable link</label>
+                            <input id="fundraiser-public-url" type="url" readonly value="{{ url('app_fundraiser', {slug: item.slug}) }}">
+                        </div>
+                    {% endif %}
+                {% endif %}
+            {% elseif kind == 'projects' %}
+                {{ form_row(form.startedAt) }}
+            {% else %}
+                {{ form_row(form.category) }}
+            {% endif %}
+            {% if form.image is defined %}
+                {% set hasThumbnail = item.id and editorial_image_exists(item.thumbnail) %}
+                {{ form_row(form.image, {attr: {'data-thumbnail-input': ''}}) }}
+                <img class="article-thumbnail-preview" data-thumbnail-preview alt="Thumbnail preview"
+                    {% if hasThumbnail %}src="{{ path('admin_editor_thumbnail', {kind: kind, id: item.id}) }}"{% else %}hidden{% endif %}>
+            {% endif %}
+            <div class="article-publication-actions">
+                {% if form.saveDraft is defined %}
+                    {{ form_widget(form.saveDraft, {attr: {class: 'article-save article-save-draft'}}) }}
+                {% endif %}
+                {{ form_widget(form.publish, {attr: {class: 'article-save'}}) }}
+            </div>
+        </aside>
+    {{ form_end(form) }}
+    {% if fundraiser and item.id %}
+        <details class="fundraiser-delete">
+            <summary>Delete fundraiser</summary>
+            <p>Deleting this fundraiser removes its page and shareable link.</p>
+            <form method="post" action="{{ path('admin_fundraiser_delete', {id: item.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-fundraiser-' ~ item.id) }}">
+                <button type="submit" class="fundraiser-delete__button">Delete {{ item.title }}</button>
+            </form>
+        </details>
+    {% endif %}
+</div>

@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ page_seo.title ?? (heading ~ ' | TRIP Terimbere') }}{% endblock %}
+
+{% block body %}
+    <header class="legacy-page-heading">
+        <div class="container"><h1>{{ heading }}</h1></div>
+    </header>
+    <div class="container legacy-content">
+        {% block article %}{% endblock %}
+    </div>
+{% endblock %}

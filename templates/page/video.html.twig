@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    <div class="legacy-video-frame">
+        <iframe src="https://www.youtube.com/embed/soizLsQglKA" title="YouTube video player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    {% include 'news/_latest.html.twig' with {articles: articles} only %}
+{% endblock %}

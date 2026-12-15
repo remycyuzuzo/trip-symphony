@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="hero-slider" aria-label="TRIP programmes">
+        <div class="slides">
+            <div class="slide active" style="background-image:url('/images/ok.jpg')"><div class="caption"><h1 class="slide-title">TRIP</h1><h3>Terimbere Rural Integrated Partnership</h3><p>Supporting rural families through sustainable kitchen-garden farming that improves nutrition, boosts household resilience, and strengthens community livelihoods.</p></div></div>
+            <div class="slide" style="background-image:url('/images/aya.jpg')"><div class="caption"><p class="slide-title">TRIP</p><h3>Terimbere Rural Integrated Partnership</h3><p>Advancing rural development by integrating education, agriculture, and entrepreneurship in underserved communities across the region.</p></div></div>
+            <div class="slide" style="background-image:url('/images/60EB8BA4-C8CA-42E2-9D77-B558C4A59108.jpeg')"><div class="caption"><p class="slide-title">TRIP</p><h3>Terimbere Rural Integrated Partnership</h3><p>The pig farming project provides vulnerable families with training, breeding stock, and long-term support to build sustainable income sources.</p></div></div>
+            <div class="slide" style="background-image:url('/images/soya2.jpg')"><div class="caption"><p class="slide-title">TRIP</p><h3>Terimbere Rural Integrated Partnership</h3><p>Our mission is to build climate-resilient agricultural systems that protect the environment while feeding future generations with dignity.</p></div></div>
+        </div>
+        <div class="dots" aria-label="Choose a slide">
+            <button class="dot active" type="button" aria-label="Slide 1"></button><button class="dot" type="button" aria-label="Slide 2"></button><button class="dot" type="button" aria-label="Slide 3"></button><button class="dot" type="button" aria-label="Slide 4"></button>
+        </div>
+    </div>
+
+    <section class="trip-donation-banner" aria-labelledby="donation-banner-title"><div>
+        <h2 id="donation-banner-title">Support Children's Education in Rwanda</h2>
+        <p>Help vulnerable children supported by TRIP pursue their primary and secondary education and unlock their full potential.</p>
+        <a href="{{ path('app_donate') }}">Donate</a>
+    </div></section>
+
+    <section class="legacy-intro"><div class="container"><div class="row">
+        <div class="col-md-8 p-md-0 bg-white"><div class="p-md-5 p-4 h-100 d-flex flex-column justify-content-center">
+            <h3><b>A unique approach to empowering rural transformation: The holistic and systemic impact of Terimbere Rural Integrated Partnership (TRIP) in education and community development</b></h3>
+            <p>Terimbere Rural Integrated Partnership (TRIP) is a Non-Governmental Organization (NGO) established in 2018, working in Rwanda and the Central African Republic to combat poverty and secure human welfare in rural areas through community-led, home-grown development solutions.</p>
+            <p><strong>TRIP NGO</strong> connects education with agriculture and civic programs so that academic success directly supports household resilience &mdash; from the "Twongere Ubumenyi" literacy project and holiday coaching for struggling secondary students, to values-based mentorship, an active alumni network, and cross-cutting work in food security, pig farming, and environmental protection. The result is a holistic, participatory model that has already produced visible gains for students, families, and communities across Musanze District and beyond, with initiatives now extending into the Central African Republic as well.</p>
+            <p><a href="{{ path('app_education_impact') }}" class="learn-more">Read the full story <i class="fas fa-arrow-alt-circle-right"></i></a></p>
+        </div></div>
+        <div class="col-md-4 p-md-3 py-md-5 bg-white"><img src="/images/articles/trip-education-impact/img1.jpg" alt="TRIP members' modern banana plantation in Rwaza Sector" style="height:450px"></div>
+    </div></div></section>
+
+    <section class="legacy-intro"><div class="container"><div class="row">
+        <div class="col-md-8 p-md-0 bg-white"><div class="p-md-5 p-4 h-100 d-flex flex-column justify-content-center">
+            <h3><b>Together we can contribute to sustainable rural development</b></h3>
+            <p>According to the results from the fifth Population and Housing Census (PHC) conducted in 2022, Rwanda's population was 13,246,394 and 72.1% of them are still living in rural areas, many of them living in poor conditions. The Government of Rwanda, in partnership with different development partners, is implementing different initiatives to promote rural development.</p>
+            <p><strong>TRIP NGO</strong> is committed to fighting against poverty and ensuring a decent life. It ensures human security in rural areas and promotes inclusive community development mostly based on families and community self-resilience and cooperative development, education and family well-being, climate change action and environmental protection, and market-oriented farming.</p>
+            <p><a href="{{ path('app_about') }}" class="learn-more">Learn more <i class="fas fa-arrow-alt-circle-right"></i></a></p>
+        </div></div>
+        <div class="col-md-4 p-md-3 py-md-5 bg-white"><img src="/images/gardens/WhatsApp%20Image%202025-05-28%20at%2015.50.55_b75c64ba.jpg" alt="" style="height:300px"></div>
+    </div></div></section>
+
+    <section class="legacy-intro"><div class="container"><div class="row">
+        <div class="col-md-8 p-md-0 bg-white"><div class="p-md-5 p-4 h-100 d-flex flex-column justify-content-center">
+            <h3><b>TRIP: Empowering Vulnerable Students Through Education</b></h3>
+            <p>In Rwanda, the journey to education can be a significant challenge for many students, particularly those from the most vulnerable families. TRIP (Terimbere Rural Integrated Partnership) is a dedicated organization that addresses this critical issue by providing school fees to secondary-level students from disadvantaged backgrounds. Through its comprehensive approach, TRIP not only supports educational needs but also fosters a sense of hope and opportunity among these young individuals.</p>
+            <p>TRIP's mission is rooted in the belief that education is a fundamental right and a powerful tool for breaking the cycle of poverty. Beyond financial assistance, TRIP's program includes mentorship and tutoring services, which are essential components of its holistic support system. Mentors provide guidance, encouragement, academic support and different training about non-violence and children's rights, helping students navigate the complexities of secondary education. Moreover, TRIP's initiatives extend beyond individual student support. The organization works closely with local communities, local administration and religious leaders to raise awareness about the importance of education and to promote inclusivity.</p>
+            <p><a href="{{ path('app_about') }}" class="learn-more">Learn more <i class="fas fa-arrow-alt-circle-right"></i></a></p>
+        </div></div>
+        <div class="col-md-4 p-md-3 py-md-5 bg-white"><img src="/images/sponsership/1.jpg" alt=""></div>
+    </div></div></section>
+
+    <section id="objective">
+        <div class="field-tour"><div class="field-tour-inner">
+            <div class="field-tour-image"><img src="/images/educational-tour.jpg" alt="Students during TRIP educational tour"></div>
+            <div class="field-tour-copy">
+                <h2>Educational Tour Highlights Positive Student Progress at Buhuga and PT Séminaire Nkumba</h2>
+                <p class="text-muted small">June 15, 2026 &nbsp;&bull;&nbsp; TRIP Field Activity</p>
+                <p>A joint field educational tour was conducted covering Buhuga and PT Séminaire Nkumba. Students followed up &mdash; including Yvette, Justin Jean de la Paix, and Jean d'Amour &mdash; were all found in good condition and actively preparing for their upcoming examinations.</p>
+                <p>Teachers confirmed learners are progressing well. Students were encouraged to remain focused and maintain good behavior as exams approach, reinforcing TRIP's collaboration with schools and families.</p>
+                <p class="text-success font-weight-bold">A follow-up visit will be conducted in the coming weeks.</p>
+            </div>
+        </div></div>
+        <div class="container">
+            <h2 class="main-title"><b>What We Do</b></h2>
+            <h3 class="mb-5 text-center">Our main objective is to contribute to the improvement of the socio-economic conditions of people in the intervention zone.</h3>
+            <div class="row">
+                <div class="col-md-4 col-sm-6 mb-3"><div class="objective h-100 pb-3 d-flex flex-column"><div class="icon-box"><i class="fas fa-hand-holding-heart"></i></div><div class="desc d-flex flex-column justify-content-between px-3"><h4 class="title">To increase food security, improve maternal and child nutrition and enhance household incomes</h4><a href="{{ path('app_mission') }}#food-security" class="learn-more">Learn more <i class="fas fa-arrow-alt-circle-right"></i></a></div></div></div>
+                <div class="col-md-4 col-sm-6 mb-3"><div class="objective h-100 pb-3 d-flex flex-column"><div class="icon-box"><i class="fas fa-hands-helping"></i></div><div class="desc d-flex flex-column justify-content-between px-3"><h4 class="title">To promote the local, national and regional market in order to generate monetary income at the household level of the target groups.</h4><a href="{{ path('app_mission') }}" class="learn-more">Learn more <i class="fas fa-arrow-alt-circle-right"></i></a></div></div></div>
+                <div class="col-md-4 col-sm-6 mb-3"><div class="objective h-100 pb-3 d-flex flex-column"><div class="icon-box"><i class="fas fa-handshake"></i></div><div class="desc d-flex flex-column justify-content-between px-3"><h4 class="title">To introduce new approaches in order to support community initiatives in social and governance pillars, especially in the education sector</h4><a href="{{ path('app_mission') }}#education-sector" class="learn-more">Learn more <i class="fas fa-arrow-alt-circle-right"></i></a></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="our-impact"><div class="container"><div class="d-flex border-top border-success shadow impact flex-lg-row flex-column align-items-center position-relative">
+        <div class="image w-100 w-lg-50"><img src="/images/visit1/visit1x.jpeg" class="w-100" alt="BIZIMANA Venuste, a TRIP officer, inspecting pigs"></div>
+        <div class="text px-4 py-3 w-100 w-lg-50"><h2 class="main-title text-primary">Our Impact</h2><h3>Check out our impact on rural society and how we help people in our operation areas</h3><a href="{{ path('app_impact') }}" class="btn btn-success">Our Impact</a></div>
+    </div></div></section>
+
+    <section id="projects" class="bg-light"><div class="container">
+        <h2 class="main-title"><b>Our Projects</b></h2>
+        <h3>TRIP supports Modern Agriculture</h3>
+        <p class="text-justify">The current economy of Rwanda is based mostly on agriculture and its value chains. The agriculture sector has remained pivotal in improving the livelihoods of Rwandans and sustaining the country's economy. The agricultural sector currently accounts for 25% of the national Gross Domestic Product (GDP).</p>
+        <p class="text-justify">Rwanda's agriculture sector has enjoyed an annual average growth of 5% over the last fifteen years, while the country's GDP per capita per year increased from US$441 in 2007 to US$1,004 in 2022.</p>
+        <p class="text-justify">Because of its high demographic growth rate (2.3% over the last ten years), land became insufficient for extensive agriculture. Research shows that the mean arable land for households is about &frac14; ha. For this reason, farmers are encouraged to practice modern, professional and climate-resilient farming which gives living and market production. The Comprehensive Food Security and Vulnerability and Nutrition Analysis Survey (CFSVA 2021) revealed that 20.6% of our population faces food insecurity, and although there has been a decrease in stunting rates from 34.9% in 2018 to 32.4% in 2021, it remains a concern.</p>
+        {% for project in projects|slice(0, 2) %}<div class="row align-items-center mb-3">
+            <div class="col-md-6 mb-3">{% if editorial_image_exists(project.thumbnail) %}<img src="{{ path('app_project_image', {slug: project.slug}) }}" alt="">{% endif %}</div>
+            <div class="col-md-6 mb-3"><h4>{{ project.title }}</h4>{% if loop.first %}<p>We promote modern agriculture to rural communities by improving productivity, livelihoods, food security, environmental sustainability, and community development.</p><p>In this context, TRIP organizes trainings, field trips, and modern agriculture competitions for its partner communities.</p>{% else %}<p>Pig production or hog farming is a form of livestock keeping that does not necessarily require access to agricultural land and has therefore gained importance.</p><p>Targeted people benefit financially from pig farming; it helps them to develop themselves (...)</p>{% endif %}<p><a href="{{ path('app_project', {slug: project.slug}) }}" class="learn-more">Read more</a></p></div>
+        </div>{% endfor %}
+    </div></section>
+
+    {% include 'news/_latest.html.twig' with {articles: articles} only %}
+{% endblock %}

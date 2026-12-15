@@ -1,0 +1,31 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Users | TRIP administration{% endblock %}
+
+{% block body %}
+    <div class="container section">
+        <h1>Users</h1>
+        <p><a class="text-link" href="{{ path('admin_user_new') }}">Create a user</a></p>
+        <ul class="admin-list">
+            {% for user in users %}
+                <li>
+                    <div>
+                        <strong>{{ user.fullName }}</strong>
+                        {% if user.hasLogin %}<div>{{ user.userIdentifier }}</div>{% endif %}
+                    </div>
+                    <span>
+                        {% if user.hasLogin %}
+                            {{ user.superAdmin ? 'Super administrator' : 'Administrator' }}
+                            · {{ not user.active ? 'Disabled' : (user.requiresPasswordChange ? 'Password setup required' : 'Active') }}
+                        {% else %}
+                            Imported author
+                        {% endif %}
+                    </span>
+                    {% if user.hasLogin and user.id != app.user.id %}
+                        <a href="{{ path('admin_user_manage', {id: user.id}) }}" aria-label="Manage {{ user.fullName }}">Manage</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
