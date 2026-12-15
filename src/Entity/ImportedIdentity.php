@@ -11,8 +11,8 @@ trait ImportedIdentity
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public private(set) ?int $id = null;
+    public ?int $id = null;
 
     #[ORM\Column(unique: true, nullable: true)]
-    public private(set) ?int $legacyId = null;
+    public ?int $legacyId = null;
 }

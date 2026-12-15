@@ -74,7 +74,7 @@ final class AdminAccounts
     {
         $versions = [];
         foreach ($users as $user) {
-            $versions[$user->id ?? throw new \LogicException('Expected a saved administrator.')] = $user->sessionVersion;
+            $versions[$user->id ?? throw new \LogicException('Expected a saved administrator.')] = $user->getSessionVersion();
         }
         ksort($versions);
         $connection = $this->entities->getConnection();

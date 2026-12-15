@@ -29,10 +29,10 @@ class AdminUser implements UserInterface, PasswordAuthenticatedUserInterface, Eq
     private bool $active = false;
 
     #[ORM\Column(options: ['default' => false])]
-    public private(set) bool $superAdmin = false;
+    private bool $superAdmin = false;
 
     #[ORM\Column(length: 32, nullable: true)]
-    public private(set) ?string $sessionVersion = null;
+    private ?string $sessionVersion = null;
 
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $temporaryPasswordExpiresAt = null;
@@ -89,6 +89,16 @@ class AdminUser implements UserInterface, PasswordAuthenticatedUserInterface, Eq
     {
         $this->superAdmin = $superAdmin;
         $this->revokeSessions();
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->superAdmin;
+    }
+
+    public function getSessionVersion(): ?string
+    {
+        return $this->sessionVersion;
     }
 
     public function revokeSessions(): void

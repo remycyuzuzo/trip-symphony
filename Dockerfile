@@ -1,6 +1,6 @@
 FROM composer:2 AS composer
 
-FROM php:8.5-cli-trixie
+FROM php:8.3-cli-trixie
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libjpeg62-turbo-dev libonig-dev libpng-dev libwebp-dev unzip \

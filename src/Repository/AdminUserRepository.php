@@ -28,7 +28,7 @@ final class AdminUserRepository extends ServiceEntityRepository implements Passw
 
         $this->getEntityManager()->getConnection()->executeStatement(
             'UPDATE admin_user SET password_hash = ? WHERE id = ? AND session_version <=> ? AND password_hash = ?',
-            [$newHashedPassword, $user->id, $user->sessionVersion, $user->getPassword()],
+            [$newHashedPassword, $user->id, $user->getSessionVersion(), $user->getPassword()],
         );
     }
 
@@ -39,7 +39,7 @@ final class AdminUserRepository extends ServiceEntityRepository implements Passw
         $changed = $this->getEntityManager()->getConnection()->executeStatement(
             'UPDATE admin_user SET temporary_password_used = 1, session_version = ?
             WHERE id = ? AND session_version <=> ? AND active = 1 AND temporary_password_used = 0 AND temporary_password_expires_at > ?',
-            [$sessionVersion, $user->id, $user->sessionVersion, new \DateTimeImmutable()],
+            [$sessionVersion, $user->id, $user->getSessionVersion(), new \DateTimeImmutable()],
             [Types::STRING, Types::INTEGER, Types::STRING, Types::DATETIME_IMMUTABLE],
         );
 
