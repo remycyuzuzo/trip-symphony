@@ -59,7 +59,7 @@
             "@php bin/console lint:container",
             "@php bin/console lint:twig templates",
             "php-cs-fixer check --diff",
-            "phpstan analyse --no-progress",
+            "phpstan analyse --no-progress --memory-limit=512M",
             "@composer audit --locked"
         ]
     }
