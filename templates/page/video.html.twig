@@ -1,5 +1,6 @@
 {% extends 'base.html.twig' %}
 {% block body %}
+    {% include 'layout/_page_heading.html.twig' with {heading: 'Videos and Field Updates'} only %}
     <div class="legacy-video-frame">
         <iframe src="https://www.youtube.com/embed/soizLsQglKA" title="YouTube video player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>

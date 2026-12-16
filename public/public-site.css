@@ -1075,7 +1075,17 @@ main { min-height: 30vh; }
 .news-card .news-type, .news-card .news-more { color: #2e7d32; font-weight: 600; }
 .news-card .news-date { color: #7a837e; font-size: .85rem; }
 
-.legacy-page-heading { display: flex; min-height: 38vh; align-items: center; background: linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.62)), url('/images/trip%20collage.jpg') center/cover; color: #fff; }
+.legacy-page-heading { position: relative; display: flex; min-height: 38vh; align-items: center; overflow: hidden; background: #2b332e; color: #fff; }
+.legacy-page-heading::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.62)); }
+.legacy-page-heading .container { position: relative; z-index: 1; }
+.page-heading-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.legacy-page-heading--logo { background: #fff; border-bottom: 1px solid #dfe7e1; color: #20643c; }
+.legacy-page-heading--logo::after { content: none; }
+.legacy-page-heading--logo .container { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.page-heading-logo { display: block; width: auto; height: clamp(9rem, 26vh, 15rem); margin: 0 auto; }
+.legacy-page-heading--logo .page-heading-logo + h1 { margin: 1rem 0 0; color: #20643c; font-size: clamp(2rem, 5vw, 3.5rem); text-shadow: none; }
+#fore-word.board-section { margin-top: 0; }
+.donate-hero-media { overflow: hidden; }
 .legacy-page-heading h1 { width: 100%; color: #fff; font-size: clamp(2.7rem,7vw,5rem); font-weight: 800; text-align: center; text-shadow: 1px 3px 12px rgba(0,0,0,.85); }
 .legacy-content { padding: 3rem 0; }
 .legacy-content h2, .legacy-content h3 { margin-top: 1.5rem; }

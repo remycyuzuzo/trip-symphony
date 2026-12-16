@@ -45,6 +45,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
+    // Page header images scroll at a slower rate than the page. They only move
+    // once their top edge is out of view, so no gap shows above them.
+    const layers = [...document.querySelectorAll('[data-parallax]')];
+    if (layers.length) {
+        const speed = 0.4;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const siteHeader = document.querySelector('.legacy-header');
+        let navBottom = 0;
+        let queued = false;
+        const move = () => {
+            queued = false;
+            if (siteHeader && !nav?.classList.contains('show')) navBottom = Math.max(siteHeader.getBoundingClientRect().bottom, 0);
+            layers.forEach((layer) => {
+                const frame = layer.parentElement.getBoundingClientRect();
+                const passed = Math.min(Math.max(navBottom - frame.top, 0), frame.height);
+                layer.style.transform = reducedMotion.matches || !passed ? '' : `translate3d(0, ${(passed * speed).toFixed(1)}px, 0)`;
+            });
+        };
+        const queueMove = () => {
+            if (queued) return;
+            queued = true;
+            window.requestAnimationFrame(move);
+        };
+        move();
+        window.addEventListener('scroll', queueMove, { passive: true });
+        window.addEventListener('resize', queueMove, { passive: true });
+        reducedMotion.addEventListener('change', queueMove);
+    }
+
     const backToTop = document.querySelector('#backToTop');
     if (backToTop) {
         const update = () => { backToTop.hidden = window.scrollY <= 300; };

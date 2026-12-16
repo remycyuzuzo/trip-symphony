@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 {% block body %}
-    <header class="legacy-page-heading"><div class="container"><h1>News and Events</h1><p class="text-center h3">Terimbere Rural Integrated Partnership</p></div></header>
+    {% include 'layout/_page_heading.html.twig' with {heading: 'News and Events', subtitle: 'Terimbere Rural Integrated Partnership', image: '/images/trip%20collage.jpg'} only %}
     <section id="stories"><div class="container">
         <div class="news-header"><h2 class="main-title">All News &amp; Events</h2></div>
         {% include 'news/_cards.html.twig' with {articles: articles} only %}

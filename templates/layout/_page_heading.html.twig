@@ -1,0 +1,10 @@
+{# Header used by the main pages. Pages without a photo show the TRIP logo. #}
+{% set photo = image|default(null) %}
+<header class="legacy-page-heading{{ photo ? '' : ' legacy-page-heading--logo' }}">
+    {% if photo %}<img class="page-heading-photo" src="{{ photo }}" alt="" data-parallax>{% endif %}
+    <div class="container"{{ photo ? '' : ' data-parallax' }}>
+        {% if not photo %}<img class="page-heading-logo" src="/images/trip%20logo%202.jpg" alt="{{ heading|default(null) ? '' : 'TRIP logo' }}">{% endif %}
+        {% if heading|default(null) %}<h1>{{ heading }}</h1>{% endif %}
+        {% if subtitle|default(null) %}<p class="text-center h3">{{ subtitle }}</p>{% endif %}
+    </div>
+</header>

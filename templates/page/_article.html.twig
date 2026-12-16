@@ -3,9 +3,7 @@
 {% block title %}{{ page_seo.title ?? (heading ~ ' | TRIP Terimbere') }}{% endblock %}
 
 {% block body %}
-    <header class="legacy-page-heading">
-        <div class="container"><h1>{{ heading }}</h1></div>
-    </header>
+    {% include 'layout/_page_heading.html.twig' with {heading: heading, image: header_image|default(null)} only %}
     <div class="container legacy-content">
         {% block article %}{% endblock %}
     </div>

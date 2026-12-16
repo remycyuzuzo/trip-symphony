@@ -2,15 +2,7 @@
 
 
 {% block body %}
-    <div class="hero board-hero">
-        <div class="cont d-flex flex-column justify-content-start parallax">
-            <div class="bg-overly"></div>
-            <div class="container"><div class="desc">
-                <h1 class="mx-auto">TRIP</h1>
-                <h2 class="mx-auto">Terimbere Rural Integrated Partnership</h2>
-            </div></div>
-        </div>
-    </div>
+    {% include 'layout/_page_heading.html.twig' with {heading: 'TRIP', subtitle: 'Terimbere Rural Integrated Partnership'} only %}
 
     <section id="fore-word" class="bg-light board-section"><div class="container"><div class="row bg-white">
         <div class="col-md-8 p-md-0 bg-white"><div class="p-md-5 p-4 h-100 d-flex flex-column justify-content-center">
