@@ -1,0 +1,72 @@
+name: Quality checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the article editor
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npm audit --audit-level=high
+      - name: Verify the Symfony app in Docker
+        env:
+          TRIP_VENDOR_VOLUME: ./vendor
+          TRIP_CACHE_VOLUME: ./var/cache
+        run: |
+          export TRIP_CONTAINER_USER="$(id -u):$(id -g)"
+          export APP_SECRET="$(openssl rand -hex 32)"
+          trap 'docker compose --profile legacy-import down' EXIT
+          mkdir -p vendor var/cache
+          docker compose build --pull app
+          docker compose run --rm -T app composer install --no-interaction --prefer-dist
+          docker compose run --rm -T app composer check
+          docker compose up -d --wait db app mailer
+          docker compose exec -T app php bin/console doctrine:migrations:migrate --no-interaction
+          docker compose exec -T app php bin/console doctrine:schema:validate
+          for page in / /what-we-do /about/who-we-are /about/structure /about/board /our-impact /news /projects /video /careers /careers/nurse-recruitment-2025 /contact-us /donate; do
+            curl --fail --silent --show-error --retry 5 --retry-connrefused --output /dev/null "http://127.0.0.1:8000$page"
+          done
+          docker compose exec -T -e TRIP_ADMIN_SMOKE=1 app sh tests/admin-smoke.sh
+          docker compose exec -T -e TRIP_ADMIN_SMOKE=1 app sh tests/account-smoke.sh
+          docker compose exec -T -e TRIP_ADMIN_SMOKE=1 app sh tests/article-editor-smoke.sh
+      - name: Verify the import, retry, and website flows with synthetic rows
+        env:
+          TRIP_VENDOR_VOLUME: ./vendor
+          TRIP_CACHE_VOLUME: ./var/cache
+        run: |
+          export TRIP_CONTAINER_USER="$(id -u):$(id -g)"
+          export APP_SECRET="$(openssl rand -hex 32)"
+          trap 'docker compose --profile legacy-import down' EXIT
+          docker compose --profile legacy-import up -d --wait db legacy app mailer
+          docker compose exec -T legacy sh -c 'export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"; exec mysql -uroot trip_legacy' < tests/fixtures/legacy_website.sql
+          legacy='LEGACY_DATABASE_URL=mysql://legacy_reader:trip-local-legacy@legacy:3306/trip_legacy?charset=utf8mb4'
+          docker compose exec -T -e "$legacy" app php bin/console app:import-legacy --include-staff-contacts --include-messages
+          docker compose exec -T -e "$legacy" app php bin/console app:import-legacy --apply
+          docker compose exec -T db sh -c 'export MYSQL_PWD="$MYSQL_PASSWORD"; exec mysql -u "$MYSQL_USER" "$MYSQL_DATABASE"' <<'SQL'
+          UPDATE article SET title = 'Edited after import' WHERE id = 92;
+          SQL
+          docker compose exec -T -e "$legacy" app php bin/console app:import-legacy --apply
+          result=$(docker compose exec -T db sh -c 'export MYSQL_PWD="$MYSQL_PASSWORD"; exec mysql -BN -u "$MYSQL_USER" "$MYSQL_DATABASE"' <<'SQL'
+          SELECT (SELECT COUNT(*) FROM article WHERE id = 92 AND legacy_id = 92 AND title = 'Edited after import'
+                  AND body = '<p>Example body.</p>' AND status = 'published' AND author_id = 91)
+                 AND (SELECT COUNT(*) FROM admin_user WHERE id = 91 AND active = 0 AND password_hash IS NULL)
+                 AND (SELECT COUNT(*) FROM project WHERE id = 93 AND legacy_status = 'done' AND published = 0)
+                 AND (SELECT COUNT(*) FROM staff_member WHERE id = 96 AND position_id = 95)
+                 AND (SELECT COUNT(*) FROM staff_phone) = 0
+                 AND (SELECT COUNT(*) FROM staff_email) = 0
+                 AND (SELECT COUNT(*) FROM contact_message) = 0;
+          SQL
+          )
+          test "$result" = 1
+          docker compose exec -T -e TRIP_ADMIN_SMOKE=1 app sh tests/feature-smoke.sh
