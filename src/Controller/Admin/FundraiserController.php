@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Content\FundraiserFormDefinition;
 use App\Content\RichTextSanitizer;
 use App\Entity\Fundraiser;
+use App\Routing\Slugs;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,7 +20,6 @@ use Symfony\Component\Form\SubmitButton;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Route('/admin/fundraisers')]
@@ -84,9 +84,9 @@ final class FundraiserController extends AbstractController
                 $item->language = (string) $form->get('language')->getData();
                 $item->published = $published;
                 if (null === $id) {
-                    $base = rtrim(substr((new AsciiSlugger('en'))->slug($item->title)->lower()->toString(), 0, 150), '-') ?: 'fundraiser';
+                    $base = Slugs::create($item->title, 'fundraiser');
                     $item->slug = null === $this->entities->getRepository(Fundraiser::class)->findOneBy(['slug' => $base])
-                        ? $base : $base.'-'.bin2hex(random_bytes(4));
+                        ? $base : Slugs::withSuffix($base);
                 }
                 $this->entities->persist($item);
                 $this->entities->flush();

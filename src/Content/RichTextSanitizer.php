@@ -57,4 +57,29 @@ final class RichTextSanitizer
             return is_file($this->publicDirectory.$path) ? $match[0] : '';
         }, $html) ?? $html;
     }
+
+    /**
+     * Shows each image's description as a visible caption. Expects sanitized HTML.
+     *
+     * Figures that already have a caption are left alone. The wrapper uses spans because
+     * editor images sit inside paragraphs, where a figure element would be invalid.
+     */
+    public function captionImages(string $html): string
+    {
+        return preg_replace_callback('~<figure\b[^>]*>(?:(?!</figure>|<figcaption\b).)*+<figcaption\b.*?</figure>(*SKIP)(*FAIL)|<img\b[^>]*>~is', static function (array $match): string {
+            // Relative sources cannot load on article pages, and browsers already show their description.
+            if (1 !== preg_match('~\ssrc="(?:/|https?://)~i', $match[0])
+                || 1 !== preg_match('~\salt="([^"]*)"~i', $match[0], $alt)) {
+                return $match[0];
+            }
+            $caption = trim(html_entity_decode($alt[1], \ENT_QUOTES | \ENT_HTML5, 'UTF-8'));
+            if ('' === $caption) {
+                return $match[0];
+            }
+
+            // Screen readers already announce the alt text, so the visible copy is hidden from them.
+            return '<span class="article-image">'.$match[0].'<span class="article-image-caption" aria-hidden="true">'
+                .htmlspecialchars($caption, \ENT_QUOTES | \ENT_SUBSTITUTE, 'UTF-8').'</span></span>';
+        }, $html) ?? $html;
+    }
 }

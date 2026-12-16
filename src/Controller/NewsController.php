@@ -48,7 +48,7 @@ final class NewsController extends AbstractController
     public function show(int $id, string $slug, RichTextSanitizer $sanitizer, InlineImages $inlineImages, SeoMetadata $seo): Response
     {
         $article = $this->publishedArticle($id);
-        $canonicalSlug = $this->articleUrls->slug($article->title);
+        $canonicalSlug = $this->articleUrls->slug($article->title, $article->legacyId);
 
         if ($slug !== $canonicalSlug) {
             return $this->redirectToRoute('app_article', ['id' => $id, 'slug' => $canonicalSlug], Response::HTTP_MOVED_PERMANENTLY);
@@ -58,7 +58,7 @@ final class NewsController extends AbstractController
 
         return $this->render('news/show.html.twig', [
             'article' => $article,
-            'body' => $body,
+            'body' => $sanitizer->captionImages($body),
             'seo' => $seo->forArticle($article, $body),
         ]);
     }
@@ -111,6 +111,6 @@ final class NewsController extends AbstractController
     /** @return array{id: int, slug: string} */
     private function routeParameters(Article $article): array
     {
-        return ['id' => $article->id, 'slug' => $this->articleUrls->slug($article->title)];
+        return ['id' => $article->id, 'slug' => $this->articleUrls->slug($article->title, $article->legacyId)];
     }
 }

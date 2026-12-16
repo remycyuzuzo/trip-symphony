@@ -19,11 +19,11 @@ final class ArticleRepository extends ServiceEntityRepository
         parent::__construct($registry, Article::class);
     }
 
-    /** @return list<array{id: int, title: string, description: string, thumbnail: ?string, type: string, createdAt: \DateTimeImmutable}> */
+    /** @return list<array{id: int, legacyId: ?int, title: string, description: string, thumbnail: ?string, type: string, createdAt: \DateTimeImmutable}> */
     public function published(int $limit, int $offset = 0): array
     {
         return $this->createQueryBuilder('article')
-            ->select('article.id, article.title, article.description, article.thumbnail, article.type, article.createdAt')
+            ->select('article.id, article.legacyId, article.title, article.description, article.thumbnail, article.type, article.createdAt')
             ->where('article.status = :status')
             ->setParameter('status', ArticleStatus::Published->value)
             ->orderBy('article.createdAt', 'DESC')
@@ -39,11 +39,11 @@ final class ArticleRepository extends ServiceEntityRepository
         return $this->count(self::PUBLIC);
     }
 
-    /** @return list<array{id: int, title: string}> */
+    /** @return list<array{id: int, legacyId: ?int, title: string}> */
     public function publishedLinks(): array
     {
         return $this->createQueryBuilder('article')
-            ->select('article.id, article.title')
+            ->select('article.id, article.legacyId, article.title')
             ->where('article.status = :status')
             ->setParameter('status', self::PUBLIC['status'])
             ->orderBy('article.id', 'ASC')

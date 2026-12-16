@@ -17,8 +17,13 @@ final class ArticleUrls
     }
 
     #[AsTwigFunction('article_slug')]
-    public function slug(string $title): string
+    public function slug(string $title, ?int $legacyId): string
     {
+        if (null === $legacyId) {
+            return Slugs::create($title, 'article');
+        }
+
+        // Imported articles keep the longer URLs they already have.
         $slug = rtrim(substr($this->slugger->slug($title)->lower()->toString(), 0, 160), '-');
 
         return '' === $slug ? 'article' : $slug;

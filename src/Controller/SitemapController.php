@@ -20,7 +20,7 @@ final class SitemapController extends AbstractController
         $urls = $seo->mainPageUrls();
 
         foreach ($articles->publishedLinks() as $article) {
-            $urls[] = $seo->url('app_article', ['id' => $article['id'], 'slug' => $articleUrls->slug($article['title'])]);
+            $urls[] = $seo->url('app_article', ['id' => $article['id'], 'slug' => $articleUrls->slug($article['title'], $article['legacyId'])]);
         }
         foreach ($projects->publishedLinks() as $project) {
             $urls[] = $seo->url('app_project', ['slug' => $project['slug']]);

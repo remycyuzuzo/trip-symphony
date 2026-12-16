@@ -14,6 +14,7 @@ use App\Media\EditorialImages;
 use App\Media\ImageStorage;
 use App\Repository\ArticleRepository;
 use App\Repository\ProjectRepository;
+use App\Routing\Slugs;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -24,7 +25,6 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\String\Slugger\AsciiSlugger;
 
 #[Route('/admin/{kind}', requirements: ['kind' => 'articles|projects'])]
 final class EditorialController extends AbstractController
@@ -151,8 +151,8 @@ final class EditorialController extends AbstractController
 
     private function newSlug(string $title): string
     {
-        $base = rtrim(substr((new AsciiSlugger('en'))->slug($title)->lower()->toString(), 0, 150), '-') ?: 'project';
+        $base = Slugs::create($title, 'project');
 
-        return null === $this->projects->findOneBy(['slug' => $base]) ? $base : $base.'-'.bin2hex(random_bytes(4));
+        return null === $this->projects->findOneBy(['slug' => $base]) ? $base : Slugs::withSuffix($base);
     }
 }

@@ -907,10 +907,22 @@ footer a:hover::after {
 .article-content .rich-text { color: #3d433f; font-size: clamp(1rem, 1.5vw, 1.08rem); line-height: 1.8; overflow-wrap: anywhere; }
 .article-content .rich-text h2, .article-content .rich-text h3, .article-content .rich-text h4 { margin: 2rem 0 .9rem; color: #223028; font-family: 'Poppins', sans-serif; line-height: 1.3; }
 .article-content .rich-text p, .article-content .rich-text li { max-width: 100%; }
-.article-content .rich-text img { display: block; max-width: 100% !important; height: auto !important; margin: 1.5rem auto; border-radius: 8px; }
+.article-content .rich-text img { display: block; width: 100%; max-width: 100% !important; height: auto !important; margin: 1.5rem auto; border-radius: 8px; }
 .article-content .rich-text figure { max-width: 100%; margin: 1.75rem auto; }
-.article-content .rich-text figure img { width: 100%; margin: 0 auto; }
-.article-content .rich-text figcaption { padding: .55rem .75rem; color: #68716c; font-size: .88rem; line-height: 1.5; text-align: center; }
+.article-content .rich-text .article-image { display: block; margin: 1.75rem 0; }
+.article-content .rich-text :is(figure, .article-image) img { margin: 0; }
+.article-content .rich-text :is(figcaption, .article-image-caption, #news figcaption) { display: block; padding: .8rem 1.1rem; border-left: 4px solid #44ae3f; border-radius: 0 0 8px 8px; background: #f4f6f5; color: #4a544e; font-size: .9rem; font-style: normal; font-weight: 400; line-height: 1.55; text-align: left; }
+.article-content .rich-text :is(figure:has(figcaption), .article-image:has(.article-image-caption)) img { border-radius: 8px 8px 0 0; }
+/* Older articles keep the image description in a blockquote around or right after the image. */
+.article-content .rich-text :where(blockquote:has(> div > img), :is(h3:has(> div > img), div:has(> img)) + blockquote) { margin: 0 0 1.75rem; padding: .8rem 1.1rem; border-left: 4px solid #44ae3f; border-radius: 0 0 8px 8px; background: #f4f6f5; color: #4a544e; font-size: .9rem; line-height: 1.55; }
+.article-content .rich-text blockquote:has(> div > img) { margin-top: 1.75rem; padding-top: 0; }
+.article-content .rich-text blockquote:has(> div > img) > div { margin: 0 -1.1rem .8rem calc(-1.1rem - 4px); }
+.article-content .rich-text :where(blockquote:has(> div > img), :is(h3:has(> div > img), div:has(> img)) + blockquote) p { margin: 0 0 .8rem; }
+.article-content .rich-text :where(blockquote:has(> div > img), :is(h3:has(> div > img), div:has(> img)) + blockquote) p:is(:first-child, :last-child) { margin: 0; }
+.article-content .rich-text blockquote:has(> div > img) img, .article-content .rich-text :is(h3 > div, div):has(> img):has(+ blockquote) img { margin-bottom: 0; }
+.article-content .rich-text blockquote:has(> div > img) img { margin-top: 0; border-radius: 8px 8px 0 0; }
+.article-content .rich-text h3:has(> div > img):has(+ blockquote) { margin-bottom: 0; }
+.article-content .rich-text h3:has(+ blockquote) > div > img { margin-bottom: 0; border-radius: 8px 8px 0 0; }
 .article-content .rich-text figure.image-style-side { float: right; width: 48%; margin: .5rem 0 1.25rem 1.5rem; }
 .article-content .rich-text table { display: block; width: 100% !important; max-width: 100%; margin: 1.5rem 0; overflow-x: auto; border-collapse: collapse; }
 .article-content .rich-text th, .article-content .rich-text td { min-width: 8rem; padding: .65rem; border: 1px solid #d9dfdb; }

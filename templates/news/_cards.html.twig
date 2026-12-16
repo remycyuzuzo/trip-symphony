@@ -1,7 +1,7 @@
 <div class="news-grid{% if articles|length == 1 %} is-single{% elseif articles|length == 2 %} is-double{% endif %}">
     {% for article in articles %}
         {% set articleType = article.type|default('') %}
-        {% set articlePath = path('app_article', {id: article.id, slug: article_slug(article.title)}) %}
+        {% set articlePath = path('app_article', {id: article.id, slug: article_slug(article.title, article.legacyId)}) %}
         <article class="news-card">
             <a href="{{ articlePath }}" class="news-image">{% include 'news/_thumbnail.html.twig' with {article: article, lazy: true} only %}</a>
             <div class="news-body">

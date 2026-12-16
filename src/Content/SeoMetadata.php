@@ -97,7 +97,7 @@ final class SeoMetadata
         $metadata = $this->page(
             $article->title,
             $this->description($article->description, $body, $article->title.' from '.self::SITE_NAME.'.'),
-            $this->url('app_article', ['id' => $article->id, 'slug' => $this->articleUrls->slug($article->title)]),
+            $this->url('app_article', ['id' => $article->id, 'slug' => $this->articleUrls->slug($article->title, $article->legacyId)]),
         );
         $organization = [
             '@type' => 'Organization',
