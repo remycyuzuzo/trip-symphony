@@ -1,0 +1,13 @@
+---
+# Beta runs straight from this cPanel clone (~/repositories/trip-symphony), so it only needs a cache clear.
+# The live site is published from the same clone: private app files go to $APP, and only
+# the contents of public/ go to $WEB. Nothing goes live until $APP/.env exists.
+# The live .env, .env.local and var/ (uploads) are never overwritten.
+# vendor/ and public/build/ are not in Git; they are copied from this clone. Migrations are run by hand.
+deployment:
+  tasks:
+    - export APP="$HOME/trip-website-live"
+    - export WEB="$HOME/public_html"
+    - export PHP=/opt/cpanel/ea-php83/root/usr/bin/php
+    - APP_ENV=prod APP_DEBUG=0 "$PHP" bin/console cache:clear --env=prod --no-debug
+    - if [ ! -f "$APP/.env" ]; then echo "Live site not set up, only beta was refreshed"; else test -f vendor/autoload_runtime.php && test -d public/build && /bin/cp -R bin config migrations public resources src templates vendor composer.json composer.lock symfony.lock "$APP/" && APP_ENV=prod APP_DEBUG=0 "$PHP" "$APP/bin/console" cache:clear --env=prod --no-debug && /bin/cp -R public/. "$WEB/" && sed "s|dirname(__DIR__)|dirname(__DIR__).'/trip-website-live'|" public/index.php > "$WEB/index.php"; fi
