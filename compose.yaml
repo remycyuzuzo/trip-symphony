@@ -4,7 +4,7 @@ services:
     user: "${TRIP_CONTAINER_USER:-33:33}"
     environment:
       APP_SECRET:
-      MAILER_DSN: smtp://mailer:1025
+      MAILER_DSN: ${TRIP_MAILER_DSN:-smtp://mailer:1025}
     volumes:
       - .:/app
       - ${TRIP_VENDOR_VOLUME:-trip-vendor}:/app/vendor

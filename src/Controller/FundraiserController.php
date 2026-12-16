@@ -11,6 +11,7 @@ use App\Form\FundraiserSubmissionType;
 use App\Media\ImageStorage;
 use App\Media\InlineImages;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\FormError;
@@ -20,9 +21,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Component\Mime\Email;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 /** @phpstan-import-type Field from FundraiserFormDefinition */
@@ -41,7 +42,7 @@ final class FundraiserController extends AbstractController
         private readonly RateLimiterFactoryInterface $limiter,
         #[Autowire(env: 'CONTACT_FROM')]
         private readonly string $sender,
-        #[Autowire(env: 'CONTACT_TO')]
+        #[Autowire(env: 'FUNDRAISER_TO')]
         private readonly string $recipient,
     ) {
     }
@@ -148,35 +149,81 @@ final class FundraiserController extends AbstractController
         return $this->render('page/fundraiser.html.twig', ['fundraiser' => $fundraiser, 'content' => $html, 'preview' => $preview], $response);
     }
 
-    /** @param list<Field> $fields */
-    private function message(Fundraiser $fundraiser, FormInterface $form, array $fields): Email
+    /**
+     * Builds the staff notification: an HTML summary grouped under the form's headings, with the same answers as plain text.
+     *
+     * @param list<Field> $fields
+     */
+    private function message(Fundraiser $fundraiser, FormInterface $form, array $fields): TemplatedEmail
     {
-        $message = (new Email())->from($this->sender)->to($this->recipient)->subject($fundraiser->title);
+        $french = 'fr' === $fundraiser->language;
+        $message = (new TemplatedEmail())->from($this->sender)->to($this->recipient);
         $hasReplyTo = false;
         $lines = [$fundraiser->title];
+        $sections = [['heading' => null, 'answers' => []]];
         foreach ($fields as $field) {
             if ('heading' === $field['type']) {
                 $lines[] = "\n".$field['label'];
+                $sections[] = ['heading' => $field['label'], 'answers' => []];
             }
             if (\in_array($field['type'], FundraiserFormDefinition::DISPLAY_ONLY, true)) {
                 continue;
             }
 
             $value = $form->get($field['id'])->getData();
-            $answer = \is_array($value) ? implode(' / ', $value) : (string) $value;
+            $answer = trim(\is_array($value) ? implode(' / ', $value) : (string) $value);
             if (!$hasReplyTo && 'email' === $field['type'] && '' !== $answer) {
                 $message->replyTo($answer);
                 $hasReplyTo = true;
             }
+            if ('' !== $answer && '' !== $field['unit']) {
+                $answer .= ' '.$field['unit'];
+            }
 
             $label = $field['label'];
-            $lines[] = $label.(str_ends_with($label, ':') || str_ends_with($label, ',') ? ' ' : ' : ').$answer
-                .('' !== $answer && '' !== $field['unit'] ? ' '.$field['unit'] : '');
+            $lines[] = $label.(str_ends_with($label, ':') || str_ends_with($label, ',') ? ' ' : ' : ').$answer;
+            $sections[array_key_last($sections)]['answers'][] = [
+                'label' => rtrim($label, " \t:,"),
+                'answer' => $answer,
+                'long' => 'textarea' === $field['type'],
+            ];
         }
         if (null !== $fundraiser->emailFooter) {
             $lines[] = "\n".$fundraiser->emailFooter;
         }
 
-        return $message->text(implode("\n", $lines));
+        $submittedAt = new \DateTimeImmutable('now', new \DateTimeZone('Africa/Kigali'));
+        $donor = $this->donorName($sections);
+
+        return $message
+            ->subject(($french ? 'Nouvelle fiche donateur' : 'New donor form').' – '.$fundraiser->title.(null !== $donor ? ' – '.$donor : ''))
+            ->text(implode("\n", $lines))
+            ->htmlTemplate('emails/fundraiser_submission.html.twig')
+            ->context([
+                'fundraiser_title' => $fundraiser->title,
+                'french' => $french,
+                'sections' => array_values(array_filter($sections, static fn (array $section): bool => [] !== $section['answers'])),
+                'submitted_at' => $submittedAt->format('d/m/Y H:i'),
+                'page_url' => $this->generateUrl('app_fundraiser', ['slug' => $fundraiser->slug], UrlGeneratorInterface::ABSOLUTE_URL),
+                'footer' => $fundraiser->emailFooter,
+            ]);
+    }
+
+    /**
+     * Uses the first answered name field, if any, so staff can tell submissions apart in their inbox.
+     *
+     * @param list<array{heading: ?string, answers: list<array{label: string, answer: string, long: bool}>}> $sections
+     */
+    private function donorName(array $sections): ?string
+    {
+        foreach ($sections as $section) {
+            foreach ($section['answers'] as $item) {
+                if ('' !== $item['answer'] && preg_match('/\b(nom|name)\b/iu', $item['label'])) {
+                    return mb_substr(preg_replace('/\s+/u', ' ', $item['answer']) ?? '', 0, 80);
+                }
+            }
+        }
+
+        return null;
     }
 }
