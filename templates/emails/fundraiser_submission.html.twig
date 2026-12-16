@@ -1,0 +1,66 @@
+{#- Staff notification for one fundraiser submission. Email clients ignore most CSS, so styles are inline and the layout uses tables. -#}
+{%- set green = '#2e6b34' -%}
+<!DOCTYPE html>
+<html lang="{{ french ? 'fr' : 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ fundraiser_title }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f1;font-family:Segoe UI,Arial,Helvetica,sans-serif;color:#1f2a20;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f1;">
+    <tr>
+        <td align="center" style="padding:24px 12px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border:1px solid #dfe3dc;border-radius:6px;">
+                <tr>
+                    <td style="background:{{ green }};color:#ffffff;padding:20px 24px;border-radius:6px 6px 0 0;">
+                        <div style="font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;">{{ french ? 'Nouvelle fiche donateur' : 'New donor form' }}</div>
+                        <div style="font-size:20px;font-weight:bold;margin-top:4px;">{{ fundraiser_title }}</div>
+                        <div style="font-size:13px;margin-top:6px;opacity:.85;">{{ french ? 'Reçue le' : 'Received' }} {{ submitted_at }} ({{ french ? 'heure de Kigali' : 'Kigali time' }})</div>
+                    </td>
+                </tr>
+                {% for section in sections %}
+                    <tr>
+                        <td style="padding:{{ loop.first ? '20px' : '8px' }} 24px 4px;">
+                            {% if section.heading %}
+                                <div style="font-size:15px;font-weight:bold;color:{{ green }};border-bottom:2px solid {{ green }};padding-bottom:4px;margin-bottom:8px;">{{ section.heading }}</div>
+                            {% endif %}
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
+                                {% for item in section.answers %}
+                                    {% if item.long %}
+                                        <tr>
+                                            <td colspan="2" style="padding:8px 0 2px;color:#5b665c;border-top:{{ loop.first ? '0' : '1px solid #eceee9' }};">{{ item.label }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="padding:2px 0 8px;line-height:1.5;">{{ item.answer ? item.answer|nl2br : '—' }}</td>
+                                        </tr>
+                                    {% else %}
+                                        <tr>
+                                            <td width="42%" valign="top" style="padding:8px 12px 8px 0;color:#5b665c;border-top:{{ loop.first ? '0' : '1px solid #eceee9' }};">{{ item.label }}</td>
+                                            <td valign="top" style="padding:8px 0;font-weight:600;border-top:{{ loop.first ? '0' : '1px solid #eceee9' }};word-break:break-word;">{{ item.answer ?: '—' }}</td>
+                                        </tr>
+                                    {% endif %}
+                                {% endfor %}
+                            </table>
+                        </td>
+                    </tr>
+                {% endfor %}
+                {% if footer %}
+                    <tr>
+                        <td style="padding:12px 24px 0;">
+                            <div style="background:#f3f6f1;border-left:3px solid {{ green }};padding:10px 12px;font-size:13px;line-height:1.5;">{{ footer|nl2br }}</div>
+                        </td>
+                    </tr>
+                {% endif %}
+                <tr>
+                    <td style="padding:16px 24px 20px;font-size:12px;color:#5b665c;">
+                        {{ french ? 'Répondez à ce message pour écrire directement au donateur.' : 'Reply to this message to write to the donor directly.' }}<br>
+                        <a href="{{ page_url }}" style="color:{{ green }};">{{ page_url }}</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

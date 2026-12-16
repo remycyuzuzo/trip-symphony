@@ -76,6 +76,24 @@ Editors can upload JPEG, PNG, and WebP images up to 5 MiB and 12 million pixels.
 - The contact and education sponsorship forms deliver to [Mailpit](http://127.0.0.1:8025/) locally. Both send to the configured inbox and share the public submission rate limit. For production, configure `MAILER_DSN`, `CONTACT_FROM`, and `CONTACT_TO` in the deployment environment and verify live delivery before launch.
 - Recovered legacy thumbnails live outside the public directory in `resources/legacy-thumbnails` and are served only for published items. Recovered inline assets from historical published articles keep their original public paths. Cards still work when a thumbnail is missing.
 
+## Fundraiser emails and Microsoft 365
+
+Each completed fundraiser form is emailed to `FUNDRAISER_TO` from `FUNDRAISER_FROM`. The email shows the answers in a table grouped under the form's headings, includes a plain-text copy, and sets Reply-To to the donor's email address when the form has one. Locally it arrives in [Mailpit](http://127.0.0.1:8025/).
+
+To send through the organization's Microsoft 365 mailbox, use Microsoft Graph. Exchange Online turns off password-based SMTP AUTH by default at the end of December 2026.
+
+1. In the Microsoft Entra admin center, register an application for the website and create a client secret.
+2. Give the application the Microsoft Graph **application** permission `Mail.Send` and grant admin consent. Ask the Exchange admin to limit the app to the sending mailbox with an RBAC for Applications scope (or an application access policy).
+3. Set these in the deployment environment or `.env.local`, never in `.env`:
+
+```dotenv
+MAILER_DSN=microsoftgraph+api://CLIENT_APP_ID:CLIENT_APP_SECRET@default?tenantId=TENANT_ID
+FUNDRAISER_FROM=fundraising@trip-terimbere.org
+FUNDRAISER_TO=contact@trip-terimbere.org
+```
+
+`FUNDRAISER_FROM` must be a mailbox in the same Microsoft 365 tenant. Sent messages are saved in that mailbox's Sent Items. Add `&noSave=true` to the DSN to skip that. URL-encode a secret that contains special characters. Docker Compose sends mail to Mailpit unless `TRIP_MAILER_DSN` is set. To test Microsoft 365 delivery locally, set it in PowerShell before restarting the app, for example `$env:TRIP_MAILER_DSN = 'microsoftgraph+api://…'` and then `docker compose up -d app`.
+
 ## Import the legacy snapshot
 
 Use a temporary, isolated MySQL source and a fresh migrated target. The `legacy` Compose service uses memory-backed storage and has no published ports. Keep the SQL export outside the project and restore only a verified snapshot. The example uses the reviewed export hash from the diary. Foreign-key checks are suspended only for the source restore session because the original reporting tables contain orphaned records. The import validates the relevant relationships separately.

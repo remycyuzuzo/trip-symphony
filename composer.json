@@ -18,7 +18,9 @@
         "symfony/form": "7.4.*",
         "symfony/framework-bundle": "7.4.*",
         "symfony/html-sanitizer": "7.4.*",
+        "symfony/http-client": "7.4.*",
         "symfony/mailer": "7.4.*",
+        "symfony/microsoft-graph-mailer": "7.4.*",
         "symfony/rate-limiter": "7.4.*",
         "symfony/runtime": "7.4.*",
         "symfony/security-bundle": "7.4.*",
@@ -57,7 +59,7 @@
             "@php bin/console lint:container",
             "@php bin/console lint:twig templates",
             "php-cs-fixer check --diff",
-            "phpstan analyse --no-progress",
+            "phpstan analyse --no-progress --memory-limit=512M",
             "@composer audit --locked"
         ]
     }
